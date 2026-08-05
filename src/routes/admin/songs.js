@@ -27,10 +27,10 @@ router.post('/add', songUpload, async (req, res, next) => {
 
     if (req.files) {
       if (req.files.audioFile && req.files.audioFile[0]) {
-        finalAudioUrl = `/uploads/${req.files.audioFile[0].filename}`;
+        finalAudioUrl = upload.getFileUrl(req.files.audioFile[0]);
       }
       if (req.files.coverImage && req.files.coverImage[0]) {
-        coverImageUrl = `/uploads/${req.files.coverImage[0].filename}`;
+        coverImageUrl = upload.getFileUrl(req.files.coverImage[0]);
       }
     }
 
@@ -68,10 +68,10 @@ router.post('/:id/edit', songUpload, async (req, res, next) => {
 
     if (req.files) {
       if (req.files.audioFile && req.files.audioFile[0]) {
-        data.audioUrl = `/uploads/${req.files.audioFile[0].filename}`;
+        data.audioUrl = upload.getFileUrl(req.files.audioFile[0]);
       }
       if (req.files.coverImage && req.files.coverImage[0]) {
-        data.coverImageUrl = `/uploads/${req.files.coverImage[0].filename}`;
+        data.coverImageUrl = upload.getFileUrl(req.files.coverImage[0]);
       }
     }
 

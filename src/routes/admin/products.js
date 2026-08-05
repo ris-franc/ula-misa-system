@@ -29,7 +29,7 @@ router.post('/new', upload.single('image'), async (req, res, next) => {
         colors: colors ? colors.trim() : null,
         sizes: sizes ? sizes.trim() : null,
         status: status || 'active',
-        imageUrl: req.file ? `/uploads/${req.file.filename}` : null,
+        imageUrl: upload.getFileUrl(req.file),
       },
     });
     res.redirect('/admin/products');
@@ -61,7 +61,7 @@ router.post('/:id/edit', upload.single('image'), async (req, res, next) => {
       sizes: sizes ? sizes.trim() : null,
       status,
     };
-    if (req.file) data.imageUrl = `/uploads/${req.file.filename}`;
+    if (req.file) data.imageUrl = upload.getFileUrl(req.file);
     await prisma.product.update({ where: { id: Number(req.params.id) }, data });
     res.redirect('/admin/products');
   } catch (err) {

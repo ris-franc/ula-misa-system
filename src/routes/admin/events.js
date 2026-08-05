@@ -32,7 +32,7 @@ router.post('/new', upload.single('image'), async (req, res, next) => {
         location,
         date: new Date(date),
         status: status || 'published',
-        imageUrl: req.file ? `/uploads/${req.file.filename}` : null,
+        imageUrl: upload.getFileUrl(req.file),
       },
     });
     res.redirect('/admin/events');
@@ -58,7 +58,7 @@ router.post('/:id/edit', upload.single('image'), async (req, res, next) => {
   try {
     const { title, description, location, date, status } = req.body;
     const data = { title, description, location, date: new Date(date), status };
-    if (req.file) data.imageUrl = `/uploads/${req.file.filename}`;
+    if (req.file) data.imageUrl = upload.getFileUrl(req.file);
     await prisma.event.update({ where: { id: Number(req.params.id) }, data });
     res.redirect('/admin/events');
   } catch (err) {

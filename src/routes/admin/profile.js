@@ -119,10 +119,10 @@ router.post('/', profileUpload, async (req, res, next) => {
 
     if (req.files) {
       if (req.files.heroImage && req.files.heroImage[0]) {
-        profileData.heroImageUrl = `/uploads/${req.files.heroImage[0].filename}`;
+        profileData.heroImageUrl = upload.getFileUrl(req.files.heroImage[0]);
       }
       if (req.files.aboutImage && req.files.aboutImage[0]) {
-        profileData.aboutImageUrl = `/uploads/${req.files.aboutImage[0].filename}`;
+        profileData.aboutImageUrl = upload.getFileUrl(req.files.aboutImage[0]);
       }
     }
 

@@ -24,7 +24,7 @@ router.post('/add', upload.single('image'), async (req, res, next) => {
       data: {
         title: title || null,
         caption: caption || null,
-        imageUrl: `/uploads/${req.file.filename}`,
+        imageUrl: upload.getFileUrl(req.file),
       },
     });
     res.redirect('/admin/gallery');
