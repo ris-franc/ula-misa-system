@@ -9,33 +9,35 @@ if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
 
 let isCloudinaryConfigured = false;
 
-if (process.env.CLOUDINARY_URL) {
-  try {
-    const parsed = new URL(process.env.CLOUDINARY_URL);
-    if (parsed.hostname && parsed.username && parsed.password) {
-      cloudinary.config({
-        cloud_name: parsed.hostname,
-        api_key: parsed.username,
-        api_secret: parsed.password,
-        secure: true,
-      });
-      isCloudinaryConfigured = true;
-    } else {
-      cloudinary.config(true);
-      isCloudinaryConfigured = true;
-    }
-  } catch (e) {
-    cloudinary.config(true);
-    isCloudinaryConfigured = true;
-  }
-} else if (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET) {
+const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+const apiKey = process.env.CLOUDINARY_API_KEY;
+const apiSecret = process.env.CLOUDINARY_API_SECRET;
+
+let rawUrl = process.env.CLOUDINARY_URL
+  ? process.env.CLOUDINARY_URL.replace(/^"?CLOUDINARY_URL=/, '').replace(/^"/, '').replace(/"$/, '').trim()
+  : null;
+
+if (cloudName && apiKey && apiSecret) {
   cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_API_SECRET,
+    cloud_name: cloudName.trim(),
+    api_key: apiKey.trim(),
+    api_secret: apiSecret.trim(),
     secure: true,
   });
   isCloudinaryConfigured = true;
+} else if (rawUrl && rawUrl.startsWith('cloudinary://')) {
+  try {
+    const parsed = new URL(rawUrl);
+    cloudinary.config({
+      cloud_name: parsed.hostname,
+      api_key: parsed.username,
+      api_secret: parsed.password,
+      secure: true,
+    });
+    isCloudinaryConfigured = true;
+  } catch (e) {
+    console.error('Cloudinary URL parse error:', e);
+  }
 }
 
 const localStorage = multer.diskStorage({
