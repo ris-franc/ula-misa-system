@@ -53,13 +53,11 @@ const cloudinaryStorage = isCloudinaryConfigured
   ? new CloudinaryStorage({
       cloudinary: cloudinary,
       params: async (req, file) => {
-        const ext = path.extname(file.originalname).toLowerCase().replace('.', '');
         const audioExts = ['.mp3', '.wav', '.m4a', '.ogg', '.aac', '.flac'];
         const isAudio = audioExts.some((e) => file.originalname.toLowerCase().endsWith(e));
         return {
           folder: 'misa-ula-uploads',
           resource_type: isAudio ? 'video' : 'auto',
-          format: ext || undefined,
           public_id: `${Date.now()}-${Math.round(Math.random() * 1e9)}`,
         };
       },
