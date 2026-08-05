@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title><%= event ? 'Edit event' : 'New event' %> — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap">
+    <h1><%= event ? 'Edit event' : 'New event' %></h1>
+    <p class="subtitle">Details shown on the public site.</p>
+
+    <div class="card">
+      <form class="stacked" method="POST" enctype="multipart/form-data"
+        action="<%= event ? `/admin/events/${event.id}/edit` : '/admin/events/new' %>">
+        <div>
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" value="<%= event ? event.title : '' %>" required>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="date">Date &amp; time</label>
+            <input type="datetime-local" id="date" name="date"
+              value="<%= event ? new Date(event.date.getTime() - event.date.getTimezoneOffset()*60000).toISOString().slice(0,16) : '' %>" required>
+          </div>
+          <div>
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" value="<%= event ? event.location : '' %>" required>
+          </div>
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <textarea id="description" name="description"><%= event ? event.description : '' %></textarea>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="published" <%= event && event.status==='published' ? 'selected' : '' %>>Published</option>
+              <option value="draft" <%= event && event.status==='draft' ? 'selected' : '' %>>Draft</option>
+              <option value="cancelled" <%= event && event.status==='cancelled' ? 'selected' : '' %>>Cancelled</option>
+            </select>
+          </div>
+          <div>
+            <label for="image">Cover image</label>
+            <input type="file" id="image" name="image" accept="image/*">
+          </div>
+        </div>
+        <div><button type="submit" class="btn gold"><%= event ? 'Save changes' : 'Create event' %></button></div>
+      </form>
+    </div>
+
+    <% if (event) { %>
+    <h2>Ticket types</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Price</th><th>Quantity</th><th>Sold</th><th></th></tr></thead>
+      <tbody>
+        <% event.ticketTypes.forEach(t => { %>
+        <tr>
+          <td><%= t.name %></td>
+          <td>KSh <%= t.price.toLocaleString() %></td>
+          <td><%= t.quantity %></td>
+          <td><%= t.sold %></td>
+          <td>
+            <form method="POST" action="/admin/events/<%= event.id %>/ticket-types/<%= t.id %>/delete" onsubmit="return confirm('Delete this ticket type?')">
+              <button type="submit" class="btn danger small">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+        <% if (event.ticketTypes.length === 0) { %>
+        <tr><td colspan="5" class="empty">No ticket types yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top:20px;max-width:560px;">
+      <h2>Add a ticket type</h2>
+      <form class="stacked" method="POST" action="/admin/events/<%= event.id %>/ticket-types">
+        <div class="field-row">
+          <div><label for="tt-name">Name</label><input type="text" id="tt-name" name="name" placeholder="Regular" required></div>
+          <div><label for="tt-price">Price (KSh)</label><input type="number" id="tt-price" name="price" min="0" step="1" required></div>
+        </div>
+        <div><label for="tt-qty">Quantity available</label><input type="number" id="tt-qty" name="quantity" min="1" required></div>
+        <div><button type="submit" class="btn ghost">Add ticket type</button></div>
+      </form>
+    </div>
+    <% } %>
+  </div>
+</body>
+</html>

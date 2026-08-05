@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ula Misa — Worship Minister, Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hero-bg: url('img/hero-stage.jpeg');
+    --ink:#0a0a0a;
+    --panel:#141414;
+    --panel-2:#1b1b1b;
+    --gold:#d4a94f;
+    --gold-soft:#e9cd8f;
+    --cream:#f4eee2;
+    --mist:#9a9994;
+    --hair:rgba(244,238,226,0.12);
+    --radius:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(18,18,28,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hair);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    letter-spacing:0.02em;
+    color:var(--cream);
+  }
+  .brand span{color:var(--gold);}
+  .nav-links{
+    display:flex;gap:36px;
+    font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--mist);
+  }
+  .nav-links a{transition:color .2s ease;}
+  .nav-links a:hover{color:var(--gold-soft);}
+  .nav-cta{
+    border:1px solid var(--gold);
+    color:var(--gold-soft);
+    padding:10px 20px;
+    font-size:13px;
+    letter-spacing:0.04em;
+    border-radius:var(--radius);
+    white-space:nowrap;
+    transition:background .2s ease, color .2s ease;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--ink);}
+  .menu-btn{display:none;background:none;border:none;color:var(--cream);font-size:26px;cursor:pointer;}
+
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed;top:76px;left:0;right:0;
+      background:var(--panel);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:24px 32px;
+      gap:20px;
+      border-bottom:1px solid var(--hair);
+      transform:translateY(-8px);
+      opacity:0;pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    .nav-links.open{opacity:1;pointer-events:auto;transform:translateY(0);}
+    .nav-cta{display:none;}
+    .menu-btn{display:block;}
+  }
+
+  /* HERO */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    position:relative;
+    padding-top:140px;padding-bottom:100px;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.75) 55%, var(--ink) 96%),
+      radial-gradient(ellipse 900px 500px at 80% -10%, rgba(212,169,79,0.22), transparent 60%),
+      var(--hero-bg) center 20% / cover no-repeat,
+      var(--ink);
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero .eyebrow{margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+  .hero .eyebrow::before{
+    content:"";width:26px;height:1px;background:var(--gold);display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(48px,9vw,104px);
+    line-height:0.98;
+    color:var(--cream);
+  }
+  .hero h1 em{
+    font-style:italic;color:var(--gold-soft);
+  }
+  .hero-sub{
+    max-width:520px;
+    font-size:18px;
+    color:var(--mist);
+    margin-top:26px;
+  }
+  .hero-actions{
+    display:flex;gap:16px;flex-wrap:wrap;
+    margin-top:42px;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--ink);
+    font-weight:600;
+    padding:15px 30px;
+    font-size:14px;
+    border-radius:var(--radius);
+    border:1px solid var(--gold);
+    transition:transform .18s ease, background .18s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--gold-soft);transform:translateY(-1px);}
+  .btn-ghost{
+    border:1px solid var(--hair);
+    color:var(--cream);
+    padding:15px 30px;
+    font-size:14px;
+    border-radius:var(--radius);
+    transition:border-color .18s ease, background .18s ease;
+    display:inline-block;
+  }
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(212,169,79,0.06);}
+
+  /* WAVEFORM — signature element */
+  .waveform{
+    display:flex;align-items:flex-end;gap:4px;height:64px;
+    margin-top:56px;
+  }
+  .waveform span{
+    width:4px;background:var(--gold);border-radius:2px;
+    opacity:0.55;
+    animation:wf 2.6s ease-in-out infinite;
+  }
+  @keyframes wf{
+    0%,100%{transform:scaleY(0.35);}
+    50%{transform:scaleY(1);}
+  }
+  .waveform-divider{
+    display:flex;align-items:center;gap:3px;height:22px;justify-content:center;
+    margin:0 auto;
+  }
+  .waveform-divider span{
+    width:3px;background:var(--gold);opacity:0.5;border-radius:2px;
+  }
+
+  section{padding:120px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(32px,4vw,44px);margin-top:14px;color:var(--cream);}
+  .section-head p{color:var(--mist);margin-top:16px;font-size:16px;}
+
+  /* ABOUT */
+  #about{background:var(--panel);}
+  .about-grid{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:72px;align-items:center;
+  }
+  .avatar{
+    aspect-ratio:4/5;
+    border-radius:4px;
+    background:var(--panel-2);
+    border:1px solid var(--hair);
+    position:relative;
+    overflow:hidden;
+  }
+  .avatar img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(0.15) contrast(1.05);
+  }
+  .avatar::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(10,10,10,0.75) 100%);
+  }
+  .avatar-tag{
+    position:absolute;bottom:22px;left:22px;right:22px;
+    font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream);
+    border-top:1px solid var(--hair);padding-top:14px;
+    z-index:2;
+  }
+  .about-copy p{color:var(--mist);margin-bottom:18px;font-size:16px;}
+  .about-copy strong{color:var(--cream);font-weight:600;}
+  .stat-row{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap;}
+  .stat b{
+    font-family:'Fraunces',serif;font-size:30px;color:var(--gold-soft);display:block;
+  }
+  .stat span{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mist);}
+
+  /* MUSIC */
+  .track-grid{
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:24px;
+    background:transparent;
+    border:none;
+  }
+  .track-card{
+    background:var(--panel);
+    border:1px solid var(--hair);
+    border-radius:4px;
+    overflow:hidden;
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+  .track-card:hover{
+    transform:translateY(-3px);
+    border-color:var(--gold);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .track-artwork{
+    width:100%;
+    aspect-ratio:1/1;
+    position:relative;
+    background:var(--panel-2);
+    overflow:hidden;
+  }
+  .track-artwork img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .track-card:hover .track-artwork img{
+    transform:scale(1.05);
+  }
+  .play-overlay-btn{
+    position:absolute;inset:0;
+    background:rgba(0,0,0,0.45);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .25s ease;
+    cursor:pointer;border:none;width:100%;height:100%;
+  }
+  .track-card:hover .play-overlay-btn, .play-overlay-btn.active{
+    opacity:1;
+  }
+  .play-icon-circle{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--gold);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 4px 15px rgba(212,169,79,0.4);
+    transition:transform .18s ease;
+  }
+  .play-icon-circle svg{width:20px;height:20px;fill:var(--ink);margin-left:3px;}
+  .play-overlay-btn:hover .play-icon-circle{
+    transform:scale(1.1);background:var(--gold-soft);
+  }
+  .track-info-body{
+    padding:18px 20px;
+    display:flex;flex-direction:column;flex-grow:1;justify-content:space-between;
+  }
+  .track-info-body h3{font-size:18px;color:var(--cream);margin-bottom:4px;font-family:'Fraunces',serif;}
+  .track-info-body p{font-size:13px;color:var(--mist);}
+  .track-meta-row{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);flex-wrap:wrap;gap:8px;
+  }
+  .stream-badge{
+    font-size:11px;padding:4px 10px;border-radius:3px;
+    background:rgba(212,169,79,0.12);color:var(--gold-soft);
+    border:1px solid rgba(212,169,79,0.3);text-decoration:none;
+    transition:background .18s ease, color .18s ease;
+  }
+  .stream-badge:hover{
+    background:var(--gold);color:var(--ink);
+  }
+
+  /* PERSISTENT BOTTOM AUDIO PLAYER BAR */
+  .audio-player-bar{
+    position:fixed;bottom:0;left:0;right:0;z-index:900;
+    background:rgba(18,18,24,0.95);
+    backdrop-filter:blur(16px);
+    border-top:1px solid var(--gold);
+    padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    box-shadow:0 -10px 30px rgba(0,0,0,0.8);
+    transform:translateY(100%);
+    transition:transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .audio-player-bar.active{
+    transform:translateY(0);
+  }
+  .player-track-details{
+    display:flex;align-items:center;gap:14px;min-width:180px;max-width:260px;
+  }
+  .player-thumb{
+    width:48px;height:48px;border-radius:4px;object-fit:cover;background:var(--panel-2);
+    border:1px solid var(--hair);flex-shrink:0;
+  }
+  .player-title-text{
+    font-size:14px;font-weight:600;color:var(--cream);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .player-sub-text{
+    font-size:12px;color:var(--mist);
+  }
+  .player-controls-main{
+    display:flex;flex-direction:column;align-items:center;gap:6px;flex-grow:1;max-width:560px;
+  }
+  .player-buttons{
+    display:flex;align-items:center;gap:16px;
+  }
+  .player-btn-main{
+    width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);
+    border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .player-btn-main svg{width:16px;height:16px;fill:var(--ink);}
+  .player-btn-main:hover{transform:scale(1.08);background:var(--gold-soft);}
+  .scrub-row{
+    display:flex;align-items:center;gap:10px;width:100%;font-size:11px;color:var(--mist);
+  }
+  .scrub-slider{
+    flex-grow:1;height:4px;-webkit-appearance:none;appearance:none;
+    background:var(--panel-2);border-radius:2px;outline:none;cursor:pointer;
+  }
+  .scrub-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:12px;height:12px;border-radius:50%;
+    background:var(--gold);cursor:pointer;
+  }
+  .close-player-btn{
+    background:none;border:none;color:var(--mist);font-size:22px;cursor:pointer;line-height:1;
+  }
+  .close-player-btn:hover{color:var(--cream);}
+
+  /* EVENTS */
+  #events{background:var(--panel);}
+  .event-list{border-top:1px solid var(--hair);}
+  .event{
+    display:grid;grid-template-columns:150px 1fr auto;gap:28px;align-items:center;
+    padding:26px 0;border-bottom:1px solid var(--hair);
+  }
+  .event-date{
+    font-family:'Fraunces',serif;color:var(--gold-soft);font-size:16px;
+  }
+  .event-name{color:var(--cream);font-size:18px;margin-bottom:4px;}
+  .event-loc{color:var(--mist);font-size:13px;}
+  .event-status{
+    font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    padding:6px 12px;border:1px solid var(--gold);color:var(--gold-soft);border-radius:20px;
+    white-space:nowrap;
+  }
+  @media (max-width:700px){
+    .event{grid-template-columns:1fr;gap:8px;}
+    .event-status{justify-self:flex-start;}
+  }
+
+  /* INVITE */
+  .invite-grid{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:72px;
+  }
+  .invite-note{color:var(--mist);font-size:16px;}
+  .invite-note .eyebrow{margin-bottom:14px;display:block;}
+  form{display:flex;flex-direction:column;gap:20px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  label{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:8px;}
+  input,textarea{
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid var(--hair);
+    color:var(--cream);
+    padding:13px 14px;
+    font-family:'Work Sans',sans-serif;
+    font-size:15px;
+    border-radius:var(--radius);
+    transition:border-color .18s ease;
+  }
+  input:hover,textarea:hover{border-color:rgba(212,169,79,0.4);}
+  input::placeholder,textarea::placeholder{color:#5c5a72;}
+  textarea{resize:vertical;min-height:110px;}
+  .submit-btn{
+    background:var(--gold);color:var(--ink);font-weight:600;border:none;
+    padding:15px 30px;font-size:14px;border-radius:var(--radius);cursor:pointer;
+    align-self:flex-start;transition:background .18s ease, transform .18s ease;
+  }
+  .submit-btn:hover{background:var(--gold-soft);transform:translateY(-1px);}
+  .form-note{font-size:12px;color:var(--mist);margin-top:-6px;}
+  @media (max-width:860px){
+    .invite-grid,.about-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+  }
+
+  /* MERCH */
+  #merch{background:var(--panel);}
+  .merch-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .merch-card{
+    border:1px solid var(--hair);
+    background:var(--ink);
+  }
+  .merch-thumb{
+    aspect-ratio:1;
+    background:linear-gradient(150deg, rgba(212,169,79,0.16), rgba(212,169,79,0.03));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .merch-thumb span{font-family:'Fraunces',serif;color:var(--gold-soft);opacity:0.7;font-size:14px;letter-spacing:0.06em;text-transform:uppercase;}
+  .merch-info{padding:20px 22px;}
+  .merch-info h3{font-size:16px;color:var(--cream);margin-bottom:4px;}
+  .merch-info p{font-size:13px;color:var(--mist);margin-bottom:14px;}
+  .merch-link{font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold-soft);border-bottom:1px solid var(--gold-soft);padding-bottom:2px;}
+
+  @media (max-width:860px){
+    .track-grid{grid-template-columns:1fr;}
+    .merch-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .merch-grid{grid-template-columns:1fr;}
+  }
+
+  /* GALLERY */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+    gap:20px;
+    height:auto;
+  }
+  .gallery-item{
+    position:relative;overflow:hidden;border:1px solid var(--hair);border-radius:4px;
+    aspect-ratio:4/3;background:var(--panel-2);
+  }
+  .gallery-item.tall{aspect-ratio:4/5;}
+  .gallery-item img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .5s ease;
+    filter:contrast(1.05);
+  }
+  .gallery-item:hover img{transform:scale(1.06);}
+  .gallery-item::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 60%, rgba(10,10,10,0.75) 100%);
+    pointer-events:none;
+  }
+  .gallery-item-caption{
+    position:absolute;bottom:0;left:0;right:0;padding:16px;
+    color:var(--cream);font-size:13px;z-index:2;pointer-events:none;
+  }
+
+  /* FOOTER */
+  footer{
+    padding:70px 0 40px;
+    border-top:1px solid var(--hair);
+  }
+  .footer-top{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;
+    padding-bottom:40px;
+  }
+  .footer-brand h3{font-size:26px;color:var(--cream);}
+  .footer-brand p{color:var(--mist);font-size:14px;margin-top:8px;}
+  .social-links{display:flex;gap:18px;}
+  .social-links a{
+    width:42px;height:42px;border:1px solid var(--hair);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .18s ease;
+  }
+  .social-links a:hover{border-color:var(--gold);}
+  .social-links svg{width:16px;height:16px;fill:var(--mist);}
+  .social-links a:hover svg{fill:var(--gold-soft);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:12px;color:#6b6885;padding-top:24px;border-top:1px solid var(--hair);
+  }
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--gold);color:var(--ink);padding:14px 26px;border-radius:var(--radius);
+    font-size:14px;font-weight:600;opacity:0;pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;z-index:100;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* LIVE DATA STATES */
+  .feed-status{color:var(--mist);font-size:14px;padding:20px 0;}
+
+  /* EVENT TICKET ROWS */
+  .event{
+    display:flex;flex-direction:column;gap:14px;
+    padding:26px 0;border-bottom:1px solid var(--hair);
+  }
+  .event-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .event-date{font-family:'Fraunces',serif;color:var(--gold-soft);font-size:15px;white-space:nowrap;}
+  .event-name{color:var(--cream);font-size:19px;margin-bottom:4px;}
+  .event-loc{color:var(--mist);font-size:13px;}
+  .event-desc{color:var(--mist);font-size:14px;max-width:520px;margin-top:6px;}
+  .ticket-types{display:flex;flex-direction:column;gap:10px;}
+  .ticket-row{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    border:1px solid var(--hair);padding:14px 18px;border-radius:2px;flex-wrap:wrap;
+  }
+  .ticket-row .tt-name{color:var(--cream);font-size:14px;font-weight:600;}
+  .ticket-row .tt-remaining{color:var(--mist);font-size:12px;}
+  .ticket-row .tt-price{color:var(--gold-soft);font-family:'Fraunces',serif;font-size:16px;margin-right:6px;}
+  .buy-btn{
+    background:var(--gold);color:var(--ink);font-weight:600;border:none;
+    padding:10px 20px;font-size:13px;border-radius:var(--radius);cursor:pointer;
+    transition:background .18s ease;
+  }
+  .buy-btn:hover{background:var(--gold-soft);}
+  .buy-btn:disabled{background:var(--hair);color:var(--mist);cursor:not-allowed;}
+
+  /* MERCH — live cards */
+  .merch-info .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+  .merch-info .price{color:var(--gold-soft);font-family:'Fraunces',serif;font-size:17px;}
+  .merch-info .stock-note{font-size:11px;color:var(--mist);margin-top:2px;}
+
+  /* CHECKOUT MODAL */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(6,6,6,0.78);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .2s ease;
+    z-index:200;padding:20px;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto;}
+  .modal{
+    background:var(--panel);border:1px solid var(--hair);border-radius:4px;
+    width:100%;max-width:420px;padding:34px 30px;position:relative;
+    max-height:90vh;overflow-y:auto;
+  }
+  .modal-close{
+    position:absolute;top:16px;right:16px;background:none;border:none;
+    color:var(--mist);font-size:24px;cursor:pointer;line-height:1;
+  }
+  .modal-close:hover{color:var(--cream);}
+  .modal h3{color:var(--cream);font-size:22px;margin-top:8px;}
+  .modal-item-meta{color:var(--mist);font-size:13px;margin-top:4px;}
+  .qty-row{display:flex;align-items:center;justify-content:space-between;margin-top:22px;}
+  .qty-row label{margin:0;}
+  .qty-control{display:flex;align-items:center;gap:14px;border:1px solid var(--hair);border-radius:20px;padding:4px 6px;}
+  .qty-control button{
+    width:26px;height:26px;border-radius:50%;border:none;background:var(--panel-2);
+    color:var(--cream);font-size:16px;cursor:pointer;line-height:1;
+  }
+  .qty-control button:hover{background:var(--gold);color:var(--ink);}
+  .qty-control span{min-width:16px;text-align:center;color:var(--cream);font-size:14px;}
+  .modal-total{margin-top:16px;color:var(--mist);font-size:14px;padding-bottom:16px;border-bottom:1px solid var(--hair);}
+  .modal-total strong{color:var(--gold-soft);font-family:'Fraunces',serif;font-size:18px;}
+  .stacked-form{display:flex;flex-direction:column;gap:14px;margin-top:20px;}
+  .modal-note{font-size:11px;color:var(--mist);text-align:center;margin-top:-2px;}
+  .spinner{
+    width:36px;height:36px;border-radius:50%;margin:0 auto;
+    border:3px solid var(--hair);border-top-color:var(--gold);
+    animation:spin 0.9s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  #successDetail .ticket-code{display:inline-block;margin:4px 6px 0 0;}
+  #successDetail p{color:var(--mist);font-size:14px;margin-bottom:6px;}
+  .ticket-code{
+    font-family:monospace;font-size:13px;letter-spacing:.04em;
+    background:var(--panel-2);border:1px solid var(--hair);color:var(--gold-soft);
+    padding:4px 10px;border-radius:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">Ula <span>Misa</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#music">Music</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#events">Events</a>
+      <a href="#invite">Invite</a>
+      <a href="#merch">Merch</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#invite" class="nav-cta">Invite Ula to minister</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </nav>
+</header>
+
+<div id="top" class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Worship minister — Nairobi, Kenya</p>
+    <h1 id="heroTitle">Leading hearts<br>into <em>His presence.</em></h1>
+    <p class="hero-sub" id="heroSub">Ula Misa carries a sound that turns a room from routine into reverence — ministering in song across churches, conferences and gatherings in Nairobi and beyond.</p>
+    <div class="hero-actions">
+      <a href="#invite" class="btn-primary">Invite Ula to minister</a>
+      <a href="#music" class="btn-ghost">Listen to her music</a>
+    </div>
+    <div class="waveform" aria-hidden="true">
+      <span style="height:40%;animation-delay:0s"></span>
+      <span style="height:70%;animation-delay:.15s"></span>
+      <span style="height:100%;animation-delay:.3s"></span>
+      <span style="height:55%;animation-delay:.45s"></span>
+      <span style="height:85%;animation-delay:.6s"></span>
+      <span style="height:35%;animation-delay:.75s"></span>
+      <span style="height:65%;animation-delay:.9s"></span>
+      <span style="height:95%;animation-delay:1.05s"></span>
+      <span style="height:50%;animation-delay:1.2s"></span>
+      <span style="height:75%;animation-delay:1.35s"></span>
+      <span style="height:30%;animation-delay:1.5s"></span>
+      <span style="height:60%;animation-delay:1.65s"></span>
+    </div>
+  </div>
+</div>
+
+<section id="about" class="reveal">
+  <div class="wrap about-grid">
+    <div class="avatar">
+      <img src="img/portrait-mic.jpeg" id="aboutAvatarImg" alt="Ula Misa ministering with a microphone on stage">
+      <div class="avatar-tag">Ministering in worship &middot; Nairobi</div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow" style="margin-bottom:14px;">About</p>
+      <h2 style="font-size:34px;margin-bottom:20px;">A voice raised for worship</h2>
+      <div id="bioText">
+        <p>Based in Nairobi, <strong>Ula Misa</strong> is a worship minister devoted to leading congregations into authentic encounter through song. Her ministry blends heartfelt songwriting with a pastoral sensitivity for the room — every set is shaped around what the moment calls for, not a fixed script.</p>
+        <p>She has ministered across churches, conferences, and prayer gatherings in Nairobi and the wider region, and continues to record original worship music alongside her live ministry.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>10+</b><span>Years in ministry</span></div>
+        <div class="stat"><b>50+</b><span>Churches &amp; events</span></div>
+        <div class="stat"><b id="songCountStat">3</b><span>Recorded releases</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="music" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Music &amp; sessions</p>
+      <h2>Listen to her ministry</h2>
+      <p>A growing catalogue of songs, live sessions, and recordings. Stream or watch her latest releases below.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="track-grid" id="trackGrid">
+      <div class="track">
+        <div class="track-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <h3>Fill This Place</h3>
+        <p>Live worship session &middot; Nairobi</p>
+      </div>
+      <div class="track">
+        <div class="track-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <h3>Nearer Still</h3>
+        <p>Studio recording &middot; Single</p>
+      </div>
+      <div class="track">
+        <div class="track-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <h3>Kwa Uwezo Wako</h3>
+        <p>Live at Sunday gathering</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Moments</p>
+      <h2>On stage and behind it</h2>
+      <p>A look at recent ministrations and gatherings.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item tall">
+        <img src="img/stage-purple-1.jpeg" alt="Ula Misa reaching out while ministering under purple stage lights">
+      </div>
+      <div class="gallery-item">
+        <img src="img/stage-purple-2.jpeg" alt="Ula Misa singing into a microphone on stage">
+      </div>
+      <div class="gallery-item">
+        <img src="img/portrait-formal.jpeg" alt="Ula Misa smiling at an event">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Updates</p>
+      <h2>Upcoming ministrations</h2>
+      <p>Where Ula is ministering next — pulled live from her events calendar. Tap a ticket type to reserve yours with M-Pesa.</p>
+    </div>
+    <div class="event-list" id="eventsList">
+      <p class="feed-status">Loading events&hellip;</p>
+    </div>
+  </div>
+</section>
+
+<section id="invite" class="reveal">
+  <div class="wrap invite-grid">
+    <div class="invite-note">
+      <span class="eyebrow">Booking</span>
+      <h2 style="font-size:34px;color:var(--cream);margin-bottom:18px;">Invite Ula to minister</h2>
+      <p>Share a few details about your church, conference, or gathering and Ula's team will follow up to confirm availability. Submitting opens a pre-filled email — nothing is sent without your review.</p>
+    </div>
+    <form id="inviteForm">
+      <div class="field-row">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" type="text" placeholder="Jane Wanjiru" required>
+        </div>
+        <div>
+          <label for="org">Church / organization</label>
+          <input id="org" type="text" placeholder="Grace Chapel Nairobi" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div>
+          <label for="date">Preferred date</label>
+          <input id="date" type="date" required>
+        </div>
+        <div>
+          <label for="location">Event location</label>
+          <input id="location" type="text" placeholder="Nairobi, Kenya" required>
+        </div>
+      </div>
+      <div>
+        <label for="email">Your email</label>
+        <input id="email" type="email" placeholder="you@church.org" required>
+      </div>
+      <div>
+        <label for="message">Tell Ula about the event</label>
+        <textarea id="message" placeholder="Service type, expected attendance, anything else that helps her prepare."></textarea>
+      </div>
+      <p class="form-note">This opens your email app with the details filled in, addressed to Ula's booking inbox.</p>
+      <button type="submit" class="submit-btn">Send invitation</button>
+    </form>
+  </div>
+</section>
+
+<section id="merch" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Merch</p>
+      <h2>Support the ministry</h2>
+      <p>Music and merchandise that help sustain the work. Link each card to your store or distributor.</p>
+    </div>
+    <div class="merch-grid" id="merchGrid">
+      <p class="feed-status">Loading products&hellip;</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Ula Misa</h3>
+        <p>Worship minister &middot; Nairobi, Kenya</p>
+        <p style="margin-top:14px;"><a href="mailto:hello@misaula.com" id="contactEmailLink" style="color:var(--gold-soft);">hello@misaula.com</a></p>
+      </div>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 .01 4.1.06 1.1.05 1.85.23 2.5.48.68.27 1.26.62 1.83 1.19.57.57.92 1.15 1.19 1.83.25.65.43 1.4.48 2.5.05 1.1.06 1.4.06 4.1s-.01 3-.06 4.1c-.05 1.1-.23 1.85-.48 2.5-.27.68-.62 1.26-1.19 1.83a4.9 4.9 0 0 1-1.83 1.19c-.65.25-1.4.43-2.5.48-1.1.05-1.4.06-4.1.06s-3-.01-4.1-.06c-1.1-.05-1.85-.23-2.5-.48a4.9 4.9 0 0 1-1.83-1.19 4.9 4.9 0 0 1-1.19-1.83c-.25-.65-.43-1.4-.48-2.5C2.01 15 2 14.7 2 12s.01-3 .06-4.1c.05-1.1.23-1.85.48-2.5.27-.68.62-1.26 1.19-1.83A4.9 4.9 0 0 1 5.56 2.38c.65-.25 1.4-.43 2.5-.48C9.16 1.85 9.46 1.84 12 1.84zm0 1.8c-2.66 0-2.97.01-4.02.06-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.7-.32.32-.53.63-.7 1.06-.13.32-.28.8-.32 1.71-.05 1.05-.06 1.36-.06 4.02s.01 2.97.06 4.02c.04.9.19 1.39.32 1.71.17.43.37.74.7 1.06.32.32.63.53 1.06.7.32.13.8.28 1.71.32 1.05.05 1.36.06 4.02.06s2.97-.01 4.02-.06c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.7.32-.32.53-.63.7-1.06.13-.32.28-.8.32-1.71.05-1.05.06-1.36.06-4.02s-.01-2.97-.06-4.02c-.04-.9-.19-1.39-.32-1.71a2.85 2.85 0 0 0-.7-1.06 2.85 2.85 0 0 0-1.06-.7c-.32-.13-.8-.28-1.71-.32-1.05-.05-1.36-.06-4.02-.06zm0 4.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zm0 1.8a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zm4.6-2.05a1.03 1.03 0 1 1 0 2.06 1.03 1.03 0 0 1 0-2.06z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.5 6.2a2.8 2.8 0 0 0-2-2C18.7 3.7 12 3.7 12 3.7s-6.7 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.8 2.8 2.8 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.8zM9.8 15.5V8.5l6 3.5-6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9C16.5 3.9 15.4 3.7 14.2 3.7c-2.5 0-4.2 1.5-4.2 4.3v2.6H7.2v3.2H10V22h3.5z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ula Misa. All rights reserved.</span>
+      <span>Nairobi, Kenya</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Opening your email app&hellip;</div>
+
+<!-- Checkout modal: reused for both ticket and shop purchases -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal">
+    <button class="modal-close" id="checkoutClose" aria-label="Close">&times;</button>
+    <div id="checkoutStepForm">
+      <p class="eyebrow" id="checkoutKind">Get tickets</p>
+      <h3 id="checkoutTitle">Item name</h3>
+      <p class="modal-item-meta" id="checkoutMeta"></p>
+      <div class="qty-row">
+        <label>Quantity</label>
+        <div class="qty-control">
+          <button type="button" id="qtyMinus">&minus;</button>
+          <span id="qtyValue">1</span>
+          <button type="button" id="qtyPlus">+</button>
+        </div>
+      </div>
+      <p class="modal-total">Total: <strong id="checkoutTotal">KSh 0</strong></p>
+      <form id="checkoutForm" class="stacked-form">
+        <div>
+          <label for="ck-name">Full name</label>
+          <input type="text" id="ck-name" placeholder="Jane Wanjiru" required>
+        </div>
+        <div>
+          <label for="ck-phone">M-Pesa phone number</label>
+          <input type="tel" id="ck-phone" placeholder="07XXXXXXXX" required>
+        </div>
+        <div>
+          <label for="ck-email">Email address (for E-Tickets & Receipt) *</label>
+          <input type="email" id="ck-email" placeholder="you@example.com" required>
+        </div>
+        <div id="optionFieldsRow" style="display:none; flex-direction:column; gap:12px; margin-bottom:14px; background:var(--panel-2); padding:12px; border-radius:4px; border:1px solid var(--hair);">
+          <div id="colorFieldGroup" style="display:none;">
+            <label for="ck-color" style="display:block; margin-bottom:4px; font-weight:500; font-size:13px;">Select Color *</label>
+            <select id="ck-color" style="width:100%; padding:10px; background:var(--panel); border:1px solid var(--hair); color:var(--cream); border-radius:2px; font-size:14px;"></select>
+          </div>
+          <div id="sizeFieldGroup" style="display:none;">
+            <label for="ck-size" style="display:block; margin-bottom:4px; font-weight:500; font-size:13px;">Select Size *</label>
+            <select id="ck-size" style="width:100%; padding:10px; background:var(--panel); border:1px solid var(--hair); color:var(--cream); border-radius:2px; font-size:14px;"></select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="checkoutSubmit" style="width:100%;text-align:center;border:none;cursor:pointer;">Pay with M-Pesa</button>
+        <p class="modal-note">You'll get a prompt on your phone to enter your M-Pesa PIN and complete payment.</p>
+      </form>
+    </div>
+    <div id="checkoutStepPending" style="display:none;text-align:center;padding:20px 0;">
+      <div class="spinner" aria-hidden="true"></div>
+      <p style="margin-top:18px;color:var(--cream);font-size:16px;">Check your phone for the M-Pesa prompt&hellip;</p>
+      <p style="color:var(--mist);font-size:13px;margin-top:8px;">Waiting for payment confirmation. This can take up to a minute.</p>
+    </div>
+    <div id="checkoutStepSuccess" style="display:none;text-align:center;padding:10px 0;">
+      <p class="eyebrow" style="justify-content:center;">Payment confirmed</p>
+      <h3 style="margin-top:10px;">Thank you, <span id="successName"></span>!</h3>
+      <div id="successDetail" style="margin-top:16px;text-align:left;"></div>
+      <button type="button" class="btn-ghost" id="checkoutDone" style="margin-top:20px;width:100%;text-align:center;">Done</button>
+    </div>
+    <div id="checkoutStepError" style="display:none;text-align:center;padding:10px 0;">
+      <p class="eyebrow" style="justify-content:center;color:var(--mist);">Payment not completed</p>
+      <p id="errorDetail" style="margin-top:12px;color:var(--mist);"></p>
+      <button type="button" class="btn-ghost" id="checkoutRetry" style="margin-top:20px;width:100%;text-align:center;">Try again</button>
+    </div>
+  </div>
+<!-- Persistent Bottom Audio Player Bar -->
+<div class="audio-player-bar" id="audioPlayerBar">
+  <div class="player-track-details">
+    <img src="img/hero-stage.jpeg" alt="Cover" class="player-thumb" id="playerThumb">
+    <div style="overflow:hidden;">
+      <div class="player-title-text" id="playerTitle">Song Title</div>
+      <div class="player-sub-text" id="playerSub">Ula Misa</div>
+    </div>
+  </div>
+  <div class="player-controls-main">
+    <div class="player-buttons">
+      <button class="player-btn-main" id="playerPlayBtn" aria-label="Play/Pause">
+        <svg id="playerPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <div class="scrub-row">
+      <span id="playerCurrentTime">0:00</span>
+      <input type="range" id="playerScrubber" class="scrub-slider" value="0" min="0" max="100">
+      <span id="playerDuration">0:00</span>
+    </div>
+  </div>
+  <div class="player-actions-right">
+    <button class="close-player-btn" id="closePlayerBtn" aria-label="Close Player">&times;</button>
+  </div>
+</div>
+<audio id="globalAudio"></audio>
+
+<!-- Media Embed Modal (for YouTube / Spotify / External Streams) -->
+<div class="modal-overlay" id="mediaOverlay">
+  <div class="modal" style="max-width:680px; padding:24px;">
+    <button class="modal-close" id="mediaClose" aria-label="Close">&times;</button>
+    <h3 id="mediaModalTitle" style="margin-bottom:16px;">Play Track</h3>
+    <div id="mediaModalBody" style="aspect-ratio:16/9; width:100%; background:#000; border-radius:4px; overflow:hidden;"></div>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  let currentCommunicationEmail = 'hello@misaula.com';
+
+  const form = document.getElementById('inviteForm');
+  const toast = document.getElementById('toast');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const org = document.getElementById('org').value;
+    const date = document.getElementById('date').value;
+    const location = document.getElementById('location').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+
+    const subject = encodeURIComponent(`Invitation to minister — ${org}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nChurch/Organization: ${org}\nPreferred date: ${date}\nLocation: ${location}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+    window.location.href = `mailto:${currentCommunicationEmail}?subject=${subject}&body=${body}`;
+
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3200);
+  });
+
+  // ============================================================
+  // LIVE DATA + CHECKOUT — talks to the Node/Express backend
+  // ============================================================
+
+  // Same-origin now — this site is served by the same Express app as the
+  // API, so plain relative paths (e.g. "/api/events") just work. No URL to
+  // configure here anymore.
+  const API_BASE = '';
+
+  const fmtKsh = (n) => `KSh ${Number(n).toLocaleString()}`;
+  const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  // ---------- Events ----------
+  async function loadEvents() {
+    const list = document.getElementById('eventsList');
+    try {
+      const res = await fetch(`${API_BASE}/api/events`);
+      if (!res.ok) throw new Error('bad response');
+      const events = await res.json();
+
+      if (events.length === 0) {
+        list.innerHTML = '<p class="feed-status">No upcoming events posted right now — check back soon.</p>';
+        return;
+      }
+
+      list.innerHTML = events.map(ev => `
+        <div class="event">
+          <div class="event-top">
+            <div>
+              <span class="event-date">${fmtDate(ev.date)}</span>
+              <div class="event-name">${escapeHtml(ev.title)}</div>
+              <div class="event-loc">${escapeHtml(ev.location)}</div>
+              ${ev.description ? `<div class="event-desc">${escapeHtml(ev.description)}</div>` : ''}
+            </div>
+          </div>
+          <div class="ticket-types">
+            ${ev.ticketTypes.map(tt => {
+              const remaining = tt.quantity - tt.sold;
+              const soldOut = remaining <= 0;
+              return `
+                <div class="ticket-row">
+                  <div>
+                    <div class="tt-name">${escapeHtml(tt.name)}</div>
+                    <div class="tt-remaining">${soldOut ? 'Sold out' : `${remaining} remaining`}</div>
+                  </div>
+                  <div>
+                    <span class="tt-price">${fmtKsh(tt.price)}</span>
+                    <button class="buy-btn" ${soldOut ? 'disabled' : ''}
+                      onclick='openCheckout({kind:"ticket", id:${tt.id}, name:${JSON.stringify(tt.name)}, price:${tt.price}, max:${Math.min(remaining, 10)}, meta:${JSON.stringify(ev.title)}})'>
+                      ${soldOut ? 'Sold out' : 'Get tickets'}
+                    </button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      list.innerHTML = `<p class="feed-status">Couldn't load events right now — try refreshing the page.</p>`;
+    }
+  }
+
+  // ---------- Merch ----------
+  async function loadProducts() {
+    const grid = document.getElementById('merchGrid');
+    try {
+      const res = await fetch(`${API_BASE}/api/products`);
+      if (!res.ok) throw new Error('bad response');
+      const products = await res.json();
+
+      if (products.length === 0) {
+        grid.innerHTML = '<p class="feed-status">No products listed yet.</p>';
+        return;
+      }
+
+      grid.innerHTML = products.map(p => {
+        const outOfStock = p.stock <= 0;
+        return `
+        <div class="merch-card">
+          <div class="merch-thumb">
+            ${p.imageUrl ? `<img src="${API_BASE}${p.imageUrl}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;">` : `<span>${escapeHtml(p.category || 'Merch')}</span>`}
+          </div>
+          <div class="merch-info">
+            <h3>${escapeHtml(p.name)}</h3>
+            <p>${escapeHtml(p.description || p.category || '')}</p>
+            ${(p.colors || p.sizes) ? `
+              <div style="font-size:12px; color:var(--gold-soft); margin:8px 0;">
+                ${p.colors ? `<div><strong>Colors:</strong> ${escapeHtml(p.colors)}</div>` : ''}
+                ${p.sizes ? `<div><strong>Sizes:</strong> ${escapeHtml(p.sizes)}</div>` : ''}
+              </div>
+            ` : ''}
+            <div class="price-row">
+              <span class="price">${fmtKsh(p.price)}</span>
+              <button class="buy-btn" ${outOfStock ? 'disabled' : ''}
+                onclick='openCheckout({kind:"shop", id:${p.id}, name:${JSON.stringify(p.name)}, price:${p.price}, max:${Math.min(p.stock, 10)}, meta:"", colors:${JSON.stringify(p.colors || "")}, sizes:${JSON.stringify(p.sizes || "")}})'>
+                ${outOfStock ? 'Sold out' : 'Buy now'}
+              </button>
+            </div>
+            ${outOfStock ? '' : `<div class="stock-note">${p.stock} in stock</div>`}
+          </div>
+        </div>`;
+      }).join('');
+    } catch (err) {
+      grid.innerHTML = `<p class="feed-status">Couldn't load products right now — try refreshing the page.</p>`;
+    }
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : str;
+    return div.innerHTML;
+  }
+
+  // ---------- Checkout modal ----------
+  const overlay = document.getElementById('checkoutOverlay');
+  const stepForm = document.getElementById('checkoutStepForm');
+  const stepPending = document.getElementById('checkoutStepPending');
+  const stepSuccess = document.getElementById('checkoutStepSuccess');
+  const stepError = document.getElementById('checkoutStepError');
+  let currentItem = null;
+  let currentQty = 1;
+  let pollTimer = null;
+
+  function openCheckout(item) {
+    currentItem = item;
+    currentQty = 1;
+    document.getElementById('checkoutKind').textContent = item.kind === 'ticket' ? 'Get tickets' : 'Shop';
+    document.getElementById('checkoutTitle').textContent = item.name;
+    document.getElementById('checkoutMeta').textContent = item.meta || '';
+
+    // Options (Color & Size)
+    const colorGroup = document.getElementById('colorFieldGroup');
+    const sizeGroup = document.getElementById('sizeFieldGroup');
+    const colorSelect = document.getElementById('ck-color');
+    const sizeSelect = document.getElementById('ck-size');
+
+    const colorsList = item.colors ? item.colors.split(',').map(s => s.trim()).filter(Boolean) : [];
+    const sizesList = item.sizes ? item.sizes.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+    if (colorsList.length > 0) {
+      colorGroup.style.display = 'block';
+      colorSelect.innerHTML = colorsList.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    } else {
+      colorGroup.style.display = 'none';
+      colorSelect.innerHTML = '';
+    }
+
+    if (sizesList.length > 0) {
+      sizeGroup.style.display = 'block';
+      sizeSelect.innerHTML = sizesList.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+    } else {
+      sizeGroup.style.display = 'none';
+      sizeSelect.innerHTML = '';
+    }
+
+    const hasOptions = colorsList.length > 0 || sizesList.length > 0;
+    document.getElementById('optionFieldsRow').style.display = hasOptions ? 'flex' : 'none';
+
+    document.getElementById('qtyValue').textContent = currentQty;
+    updateTotal();
+    showStep('form');
+    overlay.classList.add('open');
+  }
+
+  function closeCheckout() {
+    overlay.classList.remove('open');
+    if (pollTimer) clearInterval(pollTimer);
+    document.getElementById('checkoutForm').reset();
+  }
+
+  function showStep(step) {
+    stepForm.style.display = step === 'form' ? 'block' : 'none';
+    stepPending.style.display = step === 'pending' ? 'block' : 'none';
+    stepSuccess.style.display = step === 'success' ? 'block' : 'none';
+    stepError.style.display = step === 'error' ? 'block' : 'none';
+  }
+
+  function updateTotal() {
+    document.getElementById('checkoutTotal').textContent = fmtKsh(currentItem.price * currentQty);
+  }
+
+  document.getElementById('checkoutClose').addEventListener('click', closeCheckout);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCheckout(); });
+
+  document.getElementById('qtyMinus').addEventListener('click', () => {
+    if (currentQty > 1) { currentQty--; document.getElementById('qtyValue').textContent = currentQty; updateTotal(); }
+  });
+  document.getElementById('qtyPlus').addEventListener('click', () => {
+    if (currentQty < currentItem.max) { currentQty++; document.getElementById('qtyValue').textContent = currentQty; updateTotal(); }
+  });
+
+  document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const buyerName = document.getElementById('ck-name').value;
+    const buyerPhone = document.getElementById('ck-phone').value;
+    const buyerEmail = document.getElementById('ck-email').value;
+
+    const colorVal = document.getElementById('ck-color') ? document.getElementById('ck-color').value : '';
+    const sizeVal = document.getElementById('ck-size') ? document.getElementById('ck-size').value : '';
+
+    const endpoint = currentItem.kind === 'ticket'
+      ? `${API_BASE}/api/tickets/checkout`
+      : `${API_BASE}/api/shop/checkout`;
+
+    const payload = currentItem.kind === 'ticket'
+      ? { ticketTypeId: currentItem.id, quantity: currentQty, buyerName, buyerPhone, buyerEmail }
+      : { items: [{ productId: currentItem.id, quantity: currentQty, color: colorVal, size: sizeVal }], buyerName, buyerPhone, buyerEmail };
+
+    showStep('pending');
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Something went wrong starting the payment');
+
+      pollOrderStatus(data.orderId, buyerName);
+    } catch (err) {
+      document.getElementById('errorDetail').textContent = err.message;
+      showStep('error');
+    }
+  });
+
+  function pollOrderStatus(orderId, buyerName) {
+    let attempts = 0;
+    pollTimer = setInterval(async () => {
+      attempts++;
+      try {
+        const res = await fetch(`${API_BASE}/api/orders/${orderId}/status`);
+        const order = await res.json();
+
+        if (order.status === 'paid') {
+          clearInterval(pollTimer);
+          document.getElementById('successName').textContent = buyerName;
+          const detail = document.getElementById('successDetail');
+          if (order.tickets && order.tickets.length > 0) {
+            detail.innerHTML = `<p>Your ticket code${order.tickets.length > 1 ? 's' : ''}:</p>` +
+              order.tickets.map(t => `<span class="ticket-code">${t.code}</span>`).join('') +
+              `<div style="margin-top:16px;"><a href="/orders/${orderId}/ticket" target="_blank" class="btn-primary" style="display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-weight:bold;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Save / Print E-Tickets (PDF)</a></div>`;
+          } else {
+            detail.innerHTML = `<p>M-Pesa receipt: <strong style="color:var(--gold-soft)">${order.mpesaReceipt || '—'}</strong></p>` +
+              `<div style="margin-top:16px;"><a href="/orders/${orderId}/receipt" target="_blank" class="btn-primary" style="display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-weight:bold;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Save / Print Receipt (PDF)</a></div>`;
+          }
+          showStep('success');
+          loadEvents();
+          loadProducts();
+        } else if (order.status === 'failed' || order.status === 'cancelled') {
+          clearInterval(pollTimer);
+          document.getElementById('errorDetail').textContent = 'The M-Pesa payment was not completed. You can try again.';
+          showStep('error');
+        } else if (attempts > 40) { // ~2 minutes at 3s intervals
+          clearInterval(pollTimer);
+          document.getElementById('errorDetail').textContent = 'Still waiting on confirmation. If you completed the payment, it will register shortly — feel free to close this and check back.';
+          showStep('error');
+        }
+      } catch (err) {
+        // transient network hiccup — keep polling until attempts run out
+      }
+    }, 3000);
+  }
+
+  // ============================================================
+  // AUDIO PLAYER & MEDIA EMBED SYSTEM
+  // ============================================================
+  const globalAudio = document.getElementById('globalAudio');
+  const audioPlayerBar = document.getElementById('audioPlayerBar');
+  const playerPlayBtn = document.getElementById('playerPlayBtn');
+  const playerPlayIcon = document.getElementById('playerPlayIcon');
+  const playerScrubber = document.getElementById('playerScrubber');
+  const playerCurrentTime = document.getElementById('playerCurrentTime');
+  const playerDuration = document.getElementById('playerDuration');
+  const closePlayerBtn = document.getElementById('closePlayerBtn');
+
+  const mediaOverlay = document.getElementById('mediaOverlay');
+  const mediaClose = document.getElementById('mediaClose');
+  const mediaModalTitle = document.getElementById('mediaModalTitle');
+  const mediaModalBody = document.getElementById('mediaModalBody');
+
+  window.allSongs = [];
+
+  function formatTime(secs) {
+    if (!secs || isNaN(secs)) return '0:00';
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+
+  function togglePlay() {
+    if (globalAudio.paused) {
+      globalAudio.play();
+      playerPlayIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; // pause icon
+    } else {
+      globalAudio.pause();
+      playerPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>'; // play icon
+    }
+  }
+
+  playerPlayBtn.addEventListener('click', togglePlay);
+
+  globalAudio.addEventListener('timeupdate', () => {
+    if (globalAudio.duration) {
+      const pct = (globalAudio.currentTime / globalAudio.duration) * 100;
+      playerScrubber.value = pct;
+      playerCurrentTime.textContent = formatTime(globalAudio.currentTime);
+      playerDuration.textContent = formatTime(globalAudio.duration);
+    }
+  });
+
+  playerScrubber.addEventListener('input', () => {
+    if (globalAudio.duration) {
+      globalAudio.currentTime = (playerScrubber.value / 100) * globalAudio.duration;
+    }
+  });
+
+  globalAudio.addEventListener('ended', () => {
+    playerPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+  });
+
+  closePlayerBtn.addEventListener('click', () => {
+    globalAudio.pause();
+    audioPlayerBar.classList.remove('active');
+  });
+
+  mediaClose.addEventListener('click', () => {
+    mediaOverlay.classList.remove('open');
+    mediaModalBody.innerHTML = '';
+  });
+  mediaOverlay.addEventListener('click', (e) => {
+    if (e.target === mediaOverlay) {
+      mediaOverlay.classList.remove('open');
+      mediaModalBody.innerHTML = '';
+    }
+  });
+
+  function playTrackById(songId) {
+    const song = window.allSongs.find(s => s.id === songId);
+    if (!song) return;
+
+    // Direct link to user's specified platform
+    const targetUrl = song.spotifyUrl || song.appleMusicUrl || song.youtubeUrl || song.audioUrl;
+    if (targetUrl) {
+      window.open(targetUrl, '_blank');
+    } else {
+      alert(`No streaming link added for "${song.title}" yet.`);
+    }
+  }
+
+  // ---------- Public Songs, Gallery & Profile ----------
+  async function loadPublicContent() {
+    try {
+      const res = await fetch(`${API_BASE}/api/public/content`);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      // Profile settings
+      if (data.profile) {
+        if (data.profile.heroTitle) document.getElementById('heroTitle').innerHTML = escapeHtml(data.profile.heroTitle).replace(/\n/g, '<br>');
+        if (data.profile.heroSubtitle) document.getElementById('heroSub').textContent = data.profile.heroSubtitle;
+        if (data.profile.heroImageUrl) {
+          document.documentElement.style.setProperty('--hero-bg', `url('${data.profile.heroImageUrl}')`);
+        }
+        if (data.profile.aboutImageUrl) {
+          const aboutImg = document.getElementById('aboutAvatarImg');
+          if (aboutImg) aboutImg.src = data.profile.aboutImageUrl;
+        }
+        if (data.profile.bioText) document.getElementById('bioText').innerHTML = `<p>${escapeHtml(data.profile.bioText).replace(/\n/g, '</p><p>')}</p>`;
+        if (data.profile.communicationEmail) {
+          currentCommunicationEmail = data.profile.communicationEmail;
+          const mailLink = document.getElementById('contactEmailLink');
+          if (mailLink) {
+            mailLink.href = `mailto:${data.profile.communicationEmail}`;
+            mailLink.textContent = data.profile.communicationEmail;
+          }
+        }
+      }
+
+      // Songs
+      if (data.songs && data.songs.length > 0) {
+        window.allSongs = data.songs;
+        const trackGrid = document.getElementById('trackGrid');
+        const songStat = document.getElementById('songCountStat');
+        if (songStat) songStat.textContent = data.songs.length;
+
+        trackGrid.innerHTML = data.songs.map(s => {
+          const year = s.releaseDate ? new Date(s.releaseDate).getFullYear() : '';
+          const cover = s.coverImageUrl || 'img/hero-stage.jpeg';
+          const primaryUrl = s.spotifyUrl || s.appleMusicUrl || s.youtubeUrl || s.audioUrl || '#';
+
+          let buttonText = 'Stream Song ↗';
+          if (s.spotifyUrl) buttonText = 'Spotify ↗';
+          else if (s.appleMusicUrl) buttonText = 'Apple Music ↗';
+          else if (s.youtubeUrl) buttonText = 'YouTube ↗';
+
+          return `
+            <div class="track-card">
+              <div class="track-artwork">
+                <img src="${cover}" alt="${escapeHtml(s.title)}">
+                <a href="${primaryUrl}" target="_blank" class="play-overlay-btn" title="Stream ${escapeHtml(s.title)}">
+                  <div class="play-icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </a>
+              </div>
+              <div class="track-info-body">
+                <div>
+                  <h3 style="margin-bottom:4px;"><a href="${primaryUrl}" target="_blank" style="color:var(--cream); text-decoration:none;">${escapeHtml(s.title)}</a></h3>
+                  <p>${s.description ? escapeHtml(s.description) : (year ? `Released ${year}` : 'Single')}</p>
+                </div>
+                <div class="track-meta-row">
+                  <a href="${primaryUrl}" target="_blank" class="buy-btn" style="padding:6px 14px; font-size:12px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+                    ${buttonText}
+                  </a>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    ${s.spotifyUrl ? `<a href="${s.spotifyUrl}" target="_blank" class="stream-badge" style="background:#1db954; color:#000; font-weight:600;">Spotify</a>` : ''}
+                    ${s.appleMusicUrl ? `<a href="${s.appleMusicUrl}" target="_blank" class="stream-badge" style="background:#fc3c44; color:#fff; font-weight:600;">Apple</a>` : ''}
+                    ${s.youtubeUrl ? `<a href="${s.youtubeUrl}" target="_blank" class="stream-badge" style="background:#ff0000; color:#fff; font-weight:600;">YouTube</a>` : ''}
+                    ${s.audioUrl ? `<a href="${s.audioUrl}" target="_blank" class="stream-badge">Audio</a>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Gallery
+      if (data.gallery && data.gallery.length > 0) {
+        const galleryGrid = document.getElementById('galleryGrid');
+        galleryGrid.innerHTML = data.gallery.map((item, idx) => `
+          <div class="gallery-item ${idx % 3 === 0 ? 'tall' : ''}">
+            <img src="${item.imageUrl}" alt="${escapeHtml(item.title || 'Gallery image')}">
+            ${item.title || item.caption ? `
+              <div class="gallery-item-caption">
+                ${item.title ? `<strong>${escapeHtml(item.title)}</strong>` : ''}
+                ${item.caption ? `<br><small style="color:var(--mist);">${escapeHtml(item.caption)}</small>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+
+    } catch (err) {
+      console.error('Error loading public content:', err);
+    }
+  }
+
+  document.getElementById('checkoutDone').addEventListener('click', closeCheckout);
+  document.getElementById('checkoutRetry').addEventListener('click', () => showStep('form'));
+
+  loadPublicContent();
+  loadEvents();
+  loadProducts();
+</script>
+
+</body>
+</html>

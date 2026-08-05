@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title><%= product ? 'Edit product' : 'New product' %> — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap">
+    <h1><%= product ? 'Edit product' : 'New product' %></h1>
+    <div class="card">
+      <form class="stacked" method="POST" enctype="multipart/form-data"
+        action="<%= product ? `/admin/products/${product.id}/edit` : '/admin/products/new' %>">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" value="<%= product ? product.name : '' %>" required>
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <textarea id="description" name="description"><%= product ? product.description : '' %></textarea>
+        </div>
+        <div class="field-row">
+          <div><label for="price">Price (KSh)</label><input type="number" id="price" name="price" min="0" step="1" value="<%= product ? product.price : '' %>" required></div>
+          <div><label for="stock">Stock</label><input type="number" id="stock" name="stock" min="0" value="<%= product ? product.stock : 0 %>" required></div>
+        </div>
+        
+        <div class="field-row">
+          <div>
+            <label for="colors">Available Colors (comma separated)</label>
+            <input type="text" id="colors" name="colors" value="<%= product ? (product.colors || '') : '' %>" placeholder="e.g. Black, White, Gold, Navy">
+            <small style="color:#888;">Leave blank if not applicable</small>
+          </div>
+          <div>
+            <label for="sizes">Available Sizes (comma separated)</label>
+            <input type="text" id="sizes" name="sizes" value="<%= product ? (product.sizes || '') : '' %>" placeholder="e.g. S, M, L, XL, XXL">
+            <small style="color:#888;">Leave blank if not applicable</small>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div><label for="category">Category</label><input type="text" id="category" name="category" value="<%= product ? product.category : '' %>" placeholder="Apparel, Music, Print..."></div>
+          <div>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="active" <%= product && product.status==='active' ? 'selected' : '' %>>Active</option>
+              <option value="hidden" <%= product && product.status==='hidden' ? 'selected' : '' %>>Hidden</option>
+            </select>
+          </div>
+        </div>
+        <div><label for="image">Photo</label><input type="file" id="image" name="image" accept="image/*"></div>
+        <div><button type="submit" class="btn gold"><%= product ? 'Save changes' : 'Create product' %></button></div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

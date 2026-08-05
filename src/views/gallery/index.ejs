@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Manage Gallery — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Public Photo Gallery</h1>
+        <p class="subtitle">Upload and manage photos displayed on Ula's public website gallery grid.</p>
+      </div>
+    </div>
+
+    <!-- Upload Image Form -->
+    <div class="card">
+      <h2>+ Upload New Photo</h2>
+      <form action="/admin/gallery/add" method="POST" enctype="multipart/form-data" class="stacked" style="max-width:100%;">
+        <div class="field-row">
+          <div>
+            <label for="image">Select Image File *</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+          </div>
+          <div>
+            <label for="title">Title / Heading</label>
+            <input type="text" id="title" name="title" placeholder="e.g. Worship Night 2026">
+          </div>
+        </div>
+
+        <div>
+          <label for="caption">Caption / Description Details</label>
+          <input type="text" id="caption" name="caption" placeholder="Optional details about this ministration photo...">
+        </div>
+
+        <div style="text-align: right; margin-top: 10px;">
+          <button type="submit" class="btn gold">Upload Photo</button>
+        </div>
+      </form>
+    </div>
+
+    <h2>Uploaded Gallery Photos (<%= items.length %>)</h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-top: 20px;">
+      <% items.forEach(item => { %>
+      <div style="background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease;">
+        <img src="<%= item.imageUrl %>" alt="<%= item.title || 'Gallery image' %>" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 16px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <strong style="color:var(--cream); font-size:15px;"><%= item.title || 'Untitled Image' %></strong>
+            <% if (item.caption) { %><p style="color:var(--mist); font-size:13px; margin-top:4px;"><%= item.caption %></p><% } %>
+          </div>
+          <form action="/admin/gallery/<%= item.id %>/delete" method="POST" onsubmit="return confirm('Delete this image?');" style="margin-top:16px; text-align:right;">
+            <button type="submit" class="btn danger small">Delete Photo</button>
+          </form>
+        </div>
+      </div>
+      <% }) %>
+
+      <% if (items.length === 0) { %>
+      <div class="card empty" style="grid-column: 1 / -1;">
+        No photos uploaded yet. Use the form above to upload images for the public site.
+      </div>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

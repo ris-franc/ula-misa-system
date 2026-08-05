@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Issue Tickets — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap" style="max-width: 720px;">
+    <div class="page-head">
+      <div>
+        <h1>Issue / Buy Ticket Manually</h1>
+        <p class="subtitle">Issue tickets directly from the dashboard for cash/offline purchases. Generates E-Tickets & sends receipt email.</p>
+      </div>
+    </div>
+
+    <% if (message) { %>
+      <div class="success-msg">
+        ✓ <%= message %>
+      </div>
+    <% } %>
+
+    <% if (error) { %>
+      <div class="error-msg">
+        ✕ <%= error %>
+      </div>
+    <% } %>
+
+    <form action="/admin/tickets/issue" method="POST" class="card stacked" style="max-width:100%;">
+      <div>
+        <label for="ticketTypeId">Select Event & Ticket Tier *</label>
+        <select name="ticketTypeId" id="ticketTypeId" required>
+          <% events.forEach(ev => { %>
+            <optgroup label="<%= ev.title %> (<%= new Date(ev.date).toLocaleDateString() %>)">
+              <% ev.ticketTypes.forEach(tt => { %>
+                <option value="<%= tt.id %>"><%= tt.name %> — KSh <%= tt.price.toLocaleString() %> (<%= tt.quantity - tt.sold %> remaining)</option>
+              <% }) %>
+            </optgroup>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label for="buyerName">Buyer Full Name *</label>
+          <input type="text" name="buyerName" id="buyerName" required placeholder="e.g. Mary Wanjiku">
+        </div>
+        <div>
+          <label for="buyerPhone">Buyer Phone Number *</label>
+          <input type="text" name="buyerPhone" id="buyerPhone" required placeholder="0712345678">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label for="buyerEmail">Buyer Email Address (for E-Tickets & PDF Receipt)</label>
+          <input type="email" name="buyerEmail" id="buyerEmail" placeholder="buyer@example.com">
+        </div>
+        <div>
+          <label for="quantity">Ticket Quantity *</label>
+          <input type="number" name="quantity" id="quantity" value="1" min="1" max="50" required>
+        </div>
+      </div>
+
+      <div>
+        <label for="paymentRef">Payment Reference / Notes</label>
+        <input type="text" name="paymentRef" id="paymentRef" placeholder="e.g. CASH / M-PESA Ref / VIP Comp">
+      </div>
+
+      <div style="text-align: right; margin-top: 12px;">
+        <button type="submit" class="btn gold" style="padding:14px 28px; font-size:15px; display:inline-flex; align-items:center; gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/></svg>
+          Issue Ticket(s) & Dispatch Email
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

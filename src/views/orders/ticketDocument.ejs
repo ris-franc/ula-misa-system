@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Ticket Pass — Order #<%= order.id %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4a94f;
+      --gold-light: #e9cd8f;
+      --bg: #0a0a0c;
+      --card-bg: #141418;
+      --card-inner: #1c1c24;
+      --text: #f8f6f0;
+      --muted: #a09f98;
+      --border: rgba(212,169,79,0.3);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Work Sans', sans-serif;
+      padding: 30px 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .no-print {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn-print {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0c0c0e;
+      font-weight: 700;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(212,169,79,0.25);
+      transition: transform .2s ease;
+    }
+    .btn-print:hover { transform: translateY(-1px); }
+    
+    .ticket-stub {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    
+    .ticket-header {
+      background: linear-gradient(135deg, rgba(212,169,79,0.15) 0%, rgba(20,20,24,0.95) 100%);
+      padding: 24px 30px;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-title {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+    .brand-title span { color: var(--gold); }
+    .badge-pass {
+      background: rgba(212,169,79,0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 20px;
+    }
+
+    .ticket-body {
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .event-title {
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      color: var(--gold-light);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .meta-item {
+      background: var(--card-inner);
+      padding: 10px 14px;
+      border-radius: 6px;
+      border-left: 3px solid var(--gold);
+    }
+    .meta-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .meta-value {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .qr-column {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      color: #000;
+    }
+    .qr-column img {
+      width: 160px;
+      height: 160px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .serial-code {
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #000;
+      background: #f0f0f0;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .ticket-footer {
+      background: rgba(0,0,0,0.3);
+      padding: 12px 30px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .ticket-body { grid-template-columns: 1fr; }
+      .qr-column img { width: 180px; height: 180px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .no-print { display: none !important; }
+      .ticket-stub { border: 2px solid #000; background: #fff; color: #000; box-shadow: none; page-break-inside: avoid; }
+      .ticket-header { background: #fff; border-bottom: 2px dashed #000; }
+      .brand-title { color: #000; }
+      .brand-title span { color: #000; }
+      .badge-pass { border: 1px solid #000; color: #000; background: #eee; }
+      .event-title { color: #000; }
+      .meta-item { background: #f5f5f5; border-left: 3px solid #000; color: #000; }
+      .meta-label { color: #444; }
+      .meta-value { color: #000; }
+      .ticket-footer { background: #fff; color: #444; border-top: 1px solid #ddd; }
+      .qr-column { border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="no-print">
+      <div>
+        <h2 style="font-family:'Fraunces',serif; font-size:22px; color:var(--gold);">Ula Misa VIP E-Ticket Pass</h2>
+        <p style="font-size:13px; color:var(--muted);">Order #<%= order.id %> &middot; <%= order.buyerName %></p>
+      </div>
+      <button onclick="window.print()" class="btn-print">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Save as PDF / Print Ticket
+      </button>
+    </div>
+
+    <% tickets.forEach((t, i) => { %>
+      <div class="ticket-stub">
+        <div class="ticket-header">
+          <div class="brand-title">Ula <span>Misa</span></div>
+          <div class="badge-pass">Official Entry Pass &middot; #<%= i + 1 %> of <%= tickets.length %></div>
+        </div>
+
+        <div class="ticket-body">
+          <div>
+            <div class="event-title"><%= order.event ? order.event.title : 'Worship Ministering Gathering' %></div>
+            <div class="meta-grid">
+              <div class="meta-item">
+                <div class="meta-label">Date & Time</div>
+                <div class="meta-value"><%= order.event ? new Date(order.event.date).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : 'TBA' %></div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Venue</div>
+                <div class="meta-value"><%= order.event ? order.event.location : 'Nairobi, Kenya' %></div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Ticket Tier</div>
+                <div class="meta-value"><%= order.ticketType ? order.ticketType.name : 'Standard Pass' %></div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Attendee</div>
+                <div class="meta-value"><%= order.buyerName %></div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">M-Pesa Receipt</div>
+                <div class="meta-value"><%= order.mpesaReceipt || 'PAID VERIFIED' %></div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Status</div>
+                <div class="meta-value" style="color:#2ecc71;">✓ CONFIRMED</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-column">
+            <img src="<%= t.qrDataUrl %>" alt="QR Code <%= t.code %>">
+            <div class="serial-code"><%= t.code %></div>
+            <p style="font-size:10px; color:#555; margin-top:6px; font-weight:600;">SCAN FOR ENTRY</p>
+          </div>
+        </div>
+
+        <div class="ticket-footer">
+          <div>Present this digital pass or printed copy at the entrance for instant check-in.</div>
+          <div>© Ula Misa Worship Ministry</div>
+        </div>
+      </div>
+    <% }) %>
+
+    <% if (tickets.length === 0) { %>
+      <div class="ticket-stub" style="padding:40px; text-align:center;">
+        <p style="color:var(--muted);">Tickets are automatically generated as soon as your payment clears.</p>
+      </div>
+    <% } %>
+  </div>
+
+  <% if (autoPrint) { %>
+    <script>
+      window.onload = function() { window.print(); };
+    </script>
+  <% } %>
+</body>
+</html>

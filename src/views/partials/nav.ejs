@@ -1,0 +1,18 @@
+<header class="topbar">
+  <a href="/admin" class="brand">Ula Misa <span>Admin</span></a>
+  <nav>
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/events">Events</a>
+    <a href="/admin/songs">Songs</a>
+    <a href="/admin/gallery">Gallery</a>
+    <a href="/admin/products">Shop</a>
+    <a href="/admin/orders">Orders</a>
+    <a href="/admin/tickets/issue">Issue Ticket</a>
+    <a href="/admin/tickets/scan">Check-in</a>
+    <a href="/admin/profile">Profile & Email</a>
+  </nav>
+  <form action="/admin/logout" method="POST" class="logout-form">
+    <span class="admin-name"><%= admin %></span>
+    <button type="submit">Log out</button>
+  </form>
+</header>

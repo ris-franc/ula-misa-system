@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id                 Int      @id @default(autoincrement())
+  name               String
+  email              String   @unique
+  communicationEmail String?
+  password           String
+  role               String   @default("admin")
+  createdAt          DateTime @default(now())
+}
+
+model Song {
+  id            Int      @id @default(autoincrement())
+  title         String
+  releaseDate   DateTime @default(now())
+  coverImageUrl String?
+  audioUrl      String?
+  spotifyUrl    String?
+  youtubeUrl    String?
+  appleMusicUrl String?
+  description   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model GalleryItem {
+  id        Int      @id @default(autoincrement())
+  title     String?
+  imageUrl  String
+  caption   String?
+  createdAt DateTime @default(now())
+}
+
+model SiteProfile {
+  id                 Int      @id @default(1)
+  heroTitle          String?
+  heroSubtitle       String?
+  heroImageUrl       String?
+  aboutImageUrl      String?
+  bioText            String?
+  communicationEmail String?
+  contactPhone       String?
+  spotifyUrl         String?
+  youtubeUrl         String?
+  instagramUrl       String?
+  smtpHost           String?
+  smtpPort           Int?     @default(587)
+  smtpUser           String?
+  smtpPass           String?
+  updatedAt          DateTime @updatedAt
+}
+
+model Event {
+  id          Int          @id @default(autoincrement())
+  title       String
+  slug        String       @unique
+  description String?
+  location    String
+  date        DateTime
+  imageUrl    String?
+  status      String       @default("published") // draft | published | cancelled
+  ticketTypes TicketType[]
+  orders      Order[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model TicketType {
+  id       Int      @id @default(autoincrement())
+  event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId  Int
+  name     String   // e.g. Regular, VIP
+  price    Float
+  quantity Int
+  sold     Int      @default(0)
+  tickets  Ticket[]
+  orders   Order[]
+}
+
+model Ticket {
+  id           Int        @id @default(autoincrement())
+  ticketType   TicketType @relation(fields: [ticketTypeId], references: [id])
+  ticketTypeId Int
+  order        Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId      Int
+  code         String     @unique
+  buyerName    String
+  buyerPhone   String
+  checkedIn    Boolean    @default(false)
+  checkedInAt  DateTime?
+  createdAt    DateTime   @default(now())
+}
+
+model Product {
+  id          Int         @id @default(autoincrement())
+  name        String
+  description String?
+  price       Float
+  stock       Int         @default(0)
+  imageUrl    String?
+  category    String?
+  colors      String?     // e.g. "Black, White, Gold"
+  sizes       String?     // e.g. "S, M, L, XL"
+  status      String      @default("active") // active | hidden
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Order {
+  id                Int         @id @default(autoincrement())
+  type              String      // "ticket" | "shop"
+  buyerName         String
+  buyerPhone        String
+  buyerEmail        String?
+  amount            Float
+  status            String      @default("pending") // pending | paid | failed | cancelled
+  mpesaReceipt      String?
+  checkoutRequestId String?     @unique
+
+  // Used only when type === "ticket": which ticket type/how many, before
+  // the actual Ticket rows (with codes) are minted on successful payment.
+  event        Event?      @relation(fields: [eventId], references: [id])
+  eventId      Int?
+  ticketType   TicketType? @relation(fields: [ticketTypeId], references: [id])
+  ticketTypeId Int?
+  ticketQty    Int?
+
+  tickets    Ticket[]
+  orderItems OrderItem[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model OrderItem {
+  id            Int     @id @default(autoincrement())
+  order         Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId       Int
+  product       Product @relation(fields: [productId], references: [id])
+  productId     Int
+  quantity      Int
+  price         Float
+  selectedColor String?
+  selectedSize  String?
+}
+
+model MpesaTransaction {
+  id                Int      @id @default(autoincrement())
+  merchantRequestId String?
+  checkoutRequestId String   @unique
+  amount            Float
+  phone             String
+  status            String   @default("pending") // pending | success | failed
+  resultCode        Int?
+  resultDesc        String?
+  mpesaReceipt      String?
+  rawCallback       String?
+  createdAt         DateTime @default(now())
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Admin Login — Ula Misa</title><%- include('partials/head') %></head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div style="text-align:center; margin-bottom: 20px;">
+        <h1 style="font-family:'Fraunces',serif; font-size: 28px; color:var(--cream);">Ula <span style="color:var(--gold);">Misa</span></h1>
+        <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--gold-soft); font-weight: 700; margin-top: 4px;">Admin Portal</p>
+      </div>
+
+      <p class="subtitle" style="margin-bottom:24px;">Sign in to manage songs, events, orders, and website settings.</p>
+
+      <% if (error) { %><div class="error-msg">✕ <%= error %></div><% } %>
+
+      <form class="stacked" method="POST" action="/admin/login">
+        <div>
+          <label for="email">Admin Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="admin@misaula.com">
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn gold" style="width:100%; padding:14px; font-size:15px; margin-top:10px;">Sign Into Dashboard ↗</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

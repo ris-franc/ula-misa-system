@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Dashboard — Misa Ula Admin</title><%- include('partials/head') %></head>
+<body>
+  <%- include('partials/nav') %>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Dashboard Overview</h1>
+        <p class="subtitle">Live statistics, ministrations, ticket sales, and merchandise orders.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/admin/tickets/issue" class="btn gold">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/></svg>
+          Issue Ticket
+        </a>
+        <a href="/admin/events/new" class="btn ghost">+ Add Event</a>
+        <a href="/admin/products/new" class="btn ghost">+ Add Product</a>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="label">Total Gross Revenue</div>
+        <div class="value gold">KSh <%= stats.revenue.toLocaleString() %></div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Ticket Sales Revenue</div>
+        <div class="value">KSh <%= stats.ticketRevenue.toLocaleString() %></div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Merchandise Revenue</div>
+        <div class="value">KSh <%= stats.shopRevenue.toLocaleString() %></div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Total Tickets Sold</div>
+        <div class="value"><%= stats.ticketsSold %></div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Pending Orders</div>
+        <div class="value" style="color: <%= stats.pendingOrders > 0 ? 'var(--amber)' : 'var(--cream)' %>;"><%= stats.pendingOrders %></div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Events & Products</div>
+        <div class="value" style="font-size:24px;"><%= stats.eventCount %> Events / <%= stats.productCount %> Items</div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2>Recent Orders</h2>
+      <a href="/admin/orders" class="btn ghost small">View All Orders</a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Type</th>
+          <th>Buyer Info</th>
+          <th>Amount Paid</th>
+          <th>Status</th>
+          <th>Placed Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% recentOrders.forEach(o => { %>
+        <tr onclick="location.href='/admin/orders/<%= o.id %>'" style="cursor:pointer">
+          <td><strong style="color:var(--gold-soft);">#<%= o.id %></strong></td>
+          <td>
+            <span class="badge" style="background:var(--surface); color:var(--cream); border:1px solid var(--border); display:inline-flex; align-items:center; gap:6px;">
+              <% if (o.type === 'ticket') { %>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg> Ticket
+              <% } else { %>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Shop
+              <% } %>
+            </span>
+          </td>
+          <td>
+            <strong><%= o.buyerName %></strong><br>
+            <small style="color:var(--mist);"><%= o.buyerPhone %><% if (o.buyerEmail) { %> &middot; <%= o.buyerEmail %><% } %></small>
+          </td>
+          <td><strong style="color:var(--gold-soft);">KSh <%= o.amount.toLocaleString() %></strong></td>
+          <td><span class="badge <%= o.status %>"><%= o.status %></span></td>
+          <td><small style="color:var(--mist);"><%= new Date(o.createdAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) %></small></td>
+          <td><a href="/admin/orders/<%= o.id %>" class="btn ghost small">View Order</a></td>
+        </tr>
+        <% }) %>
+        <% if (recentOrders.length === 0) { %>
+        <tr><td colspan="7" class="empty">No orders placed yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

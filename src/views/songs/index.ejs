@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Manage Songs — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Songs & Streaming Links</h1>
+        <p class="subtitle">Publish new songs and update Spotify, Apple Music, YouTube, and direct audio stream links.</p>
+      </div>
+    </div>
+
+    <!-- Add Song Form -->
+    <div class="card">
+      <h2>+ Publish a New Song</h2>
+      <form action="/admin/songs/add" method="POST" enctype="multipart/form-data" class="stacked" style="max-width:100%;">
+        <div>
+          <label for="title">Song Title *</label>
+          <input type="text" id="title" name="title" required placeholder="e.g. Nakuinua">
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="spotifyUrl">Spotify Link</label>
+            <input type="text" id="spotifyUrl" name="spotifyUrl" placeholder="https://open.spotify.com/track/...">
+          </div>
+          <div>
+            <label for="appleMusicUrl">Apple Music Link</label>
+            <input type="text" id="appleMusicUrl" name="appleMusicUrl" placeholder="https://music.apple.com/...">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="youtubeUrl">YouTube Video Link</label>
+            <input type="text" id="youtubeUrl" name="youtubeUrl" placeholder="https://youtube.com/watch?v=...">
+          </div>
+          <div>
+            <label for="audioUrl">Direct Audio Stream URL</label>
+            <input type="text" id="audioUrl" name="audioUrl" placeholder="https://... or upload MP3 file below">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="audioFile">Upload MP3 / Audio File</label>
+            <input type="file" id="audioFile" name="audioFile" accept="audio/*">
+          </div>
+          <div>
+            <label for="coverImage">Cover Artwork Photo</label>
+            <input type="file" id="coverImage" name="coverImage" accept="image/*">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="releaseDate">Release Date</label>
+            <input type="date" id="releaseDate" name="releaseDate">
+          </div>
+          <div>
+            <label for="description">Description / Verse Note</label>
+            <input type="text" id="description" name="description" placeholder="Brief note or scripture reference">
+          </div>
+        </div>
+
+        <div style="text-align: right; margin-top: 10px;">
+          <button type="submit" class="btn gold">Save & Publish Song</button>
+        </div>
+      </form>
+    </div>
+
+    <h2>Existing Discography (<%= songs.length %>)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Artwork</th>
+          <th>Song Title & Release Date</th>
+          <th>1-Click Streaming Badges</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% songs.forEach(s => { %>
+        <tr>
+          <td>
+            <% if (s.coverImageUrl) { %>
+              <img src="<%= s.coverImageUrl %>" alt="<%= s.title %>" class="thumb">
+            <% } else { %>
+              <div class="thumb" style="display:flex; align-items:center; justify-content:center; color:var(--gold);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+            <% } %>
+          </td>
+          <td>
+            <strong style="font-size:16px; color:var(--cream);"><%= s.title %></strong>
+            <% if (s.description) { %><br><small style="color:var(--mist);"><%= s.description %></small><% } %>
+            <br><small style="color:var(--dark-mist);">Released: <%= s.releaseDate ? new Date(s.releaseDate).toLocaleDateString() : 'N/A' %></small>
+          </td>
+          <td>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <% if (s.spotifyUrl) { %><a href="<%= s.spotifyUrl %>" target="_blank" class="badge" style="background:#1db954; color:#000; font-weight:700;">Spotify</a><% } %>
+              <% if (s.appleMusicUrl) { %><a href="<%= s.appleMusicUrl %>" target="_blank" class="badge" style="background:#fc3c44; color:#fff; font-weight:700;">Apple</a><% } %>
+              <% if (s.youtubeUrl) { %><a href="<%= s.youtubeUrl %>" target="_blank" class="badge" style="background:#ff0000; color:#fff; font-weight:700;">YouTube</a><% } %>
+              <% if (s.audioUrl) { %><a href="<%= s.audioUrl %>" target="_blank" class="badge" style="background:var(--surface); border:1px solid var(--border); color:var(--cream);">Audio</a><% } %>
+              <% if (!s.spotifyUrl && !s.appleMusicUrl && !s.youtubeUrl && !s.audioUrl) { %>
+                <span style="color:var(--mist); font-size:12px;">No links added yet</span>
+              <% } %>
+            </div>
+          </td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn ghost small" onclick="toggleEditRow(<%= s.id %>)" style="display:inline-flex; align-items:center; gap:4px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Edit Links
+            </button>
+            <form action="/admin/songs/<%= s.id %>/delete" method="POST" onsubmit="return confirm('Delete song &quot;<%= s.title %>&quot;?');" style="display:inline;">
+              <button type="submit" class="btn danger small">Delete</button>
+            </form>
+          </td>
+        </tr>
+
+        <!-- Inline Edit Row for Song #<%= s.id %> -->
+        <tr id="editRow-<%= s.id %>" style="display:none; background: var(--surface);">
+          <td colspan="4" style="padding: 24px;">
+            <div class="card" style="margin-bottom:0; background:var(--surface-card);">
+              <h3 style="margin-top:0; color:var(--gold-soft); margin-bottom: 16px;">Edit Links & Info for "<%= s.title %>"</h3>
+              <form action="/admin/songs/<%= s.id %>/edit" method="POST" enctype="multipart/form-data" class="stacked" style="max-width:100%;">
+                <div>
+                  <label for="edit-title-<%= s.id %>">Song Title *</label>
+                  <input type="text" id="edit-title-<%= s.id %>" name="title" value="<%= s.title %>" required>
+                </div>
+
+                <div class="field-row">
+                  <div>
+                    <label for="edit-spotify-<%= s.id %>">Spotify Link</label>
+                    <input type="text" id="edit-spotify-<%= s.id %>" name="spotifyUrl" value="<%= s.spotifyUrl || '' %>" placeholder="https://open.spotify.com/track/...">
+                  </div>
+                  <div>
+                    <label for="edit-apple-<%= s.id %>">Apple Music Link</label>
+                    <input type="text" id="edit-apple-<%= s.id %>" name="appleMusicUrl" value="<%= s.appleMusicUrl || '' %>" placeholder="https://music.apple.com/...">
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div>
+                    <label for="edit-yt-<%= s.id %>">YouTube Video Link</label>
+                    <input type="text" id="edit-yt-<%= s.id %>" name="youtubeUrl" value="<%= s.youtubeUrl || '' %>" placeholder="https://youtube.com/watch?v=...">
+                  </div>
+                  <div>
+                    <label for="edit-audio-<%= s.id %>">Audio Stream URL</label>
+                    <input type="text" id="edit-audio-<%= s.id %>" name="audioUrl" value="<%= s.audioUrl || '' %>" placeholder="https://...">
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div>
+                    <label for="edit-cover-<%= s.id %>">Change Cover Image</label>
+                    <input type="file" id="edit-cover-<%= s.id %>" name="coverImage" accept="image/*">
+                  </div>
+                  <div>
+                    <label for="edit-file-<%= s.id %>">Change Audio File (MP3)</label>
+                    <input type="file" id="edit-file-<%= s.id %>" name="audioFile" accept="audio/*">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="edit-desc-<%= s.id %>">Description / Verse Note</label>
+                  <textarea id="edit-desc-<%= s.id %>" name="description" rows="2"><%= s.description || '' %></textarea>
+                </div>
+
+                <div style="text-align: right; margin-top: 10px;">
+                  <button type="button" class="btn ghost" onclick="toggleEditRow(<%= s.id %>)">Cancel</button>
+                  <button type="submit" class="btn gold">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </td>
+        </tr>
+        <% }) %>
+        <% if (songs.length === 0) { %>
+        <tr><td colspan="4" class="empty">No songs added yet. Use the form above to post Ula's latest releases!</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function toggleEditRow(id) {
+      const row = document.getElementById(`editRow-${id}`);
+      if (row) {
+        row.style.display = row.style.display === 'none' ? 'table-row' : 'none';
+      }
+    }
+  </script>
+</body>
+</html>

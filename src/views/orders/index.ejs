@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Orders & Sales — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Orders & Sales Transactions</h1>
+        <p class="subtitle">Filter ticket registrations, shop purchases, and live M-Pesa payments.</p>
+      </div>
+      <form method="GET" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <select name="type" onchange="this.form.submit()" style="padding:10px 14px; background:var(--surface-card); border:1px solid var(--border); color:var(--cream); border-radius:6px;">
+          <option value="">All Types</option>
+          <option value="ticket" <%= filters.type==='ticket'?'selected':'' %>>Ticket Orders</option>
+          <option value="shop" <%= filters.type==='shop'?'selected':'' %>>Shop Orders</option>
+        </select>
+        <select name="status" onchange="this.form.submit()" style="padding:10px 14px; background:var(--surface-card); border:1px solid var(--border); color:var(--cream); border-radius:6px;">
+          <option value="">All Payment Statuses</option>
+          <option value="pending" <%= filters.status==='pending'?'selected':'' %>>Pending</option>
+          <option value="paid" <%= filters.status==='paid'?'selected':'' %>>Paid</option>
+          <option value="failed" <%= filters.status==='failed'?'selected':'' %>>Failed</option>
+        </select>
+      </form>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Type</th>
+          <th>Buyer Details</th>
+          <th>Item Summary</th>
+          <th>Total Amount</th>
+          <th>Status</th>
+          <th>Placed Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% orders.forEach(o => { %>
+        <tr onclick="location.href='/admin/orders/<%= o.id %>'" style="cursor:pointer">
+          <td><strong style="color:var(--gold-soft);">#<%= o.id %></strong></td>
+          <td>
+            <span class="badge" style="background:var(--surface); border:1px solid var(--border); color:var(--cream); display:inline-flex; align-items:center; gap:6px;">
+              <% if (o.type === 'ticket') { %>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg> Ticket
+              <% } else { %>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Shop
+              <% } %>
+            </span>
+          </td>
+          <td>
+            <strong><%= o.buyerName %></strong><br>
+            <small style="color:var(--mist);"><%= o.buyerPhone %><% if (o.buyerEmail) { %> &middot; <%= o.buyerEmail %><% } %></small>
+          </td>
+          <td>
+            <% if (o.type === 'ticket' && o.event) { %>
+              <strong><%= o.event.title %></strong> &times; <%= o.ticketQty %>
+            <% } else { %>
+              <%= o.orderItems.map(i => `${i.product ? i.product.name : 'Item'} x${i.quantity}`).join(', ') %>
+            <% } %>
+          </td>
+          <td><strong style="color:var(--gold-soft);">KSh <%= o.amount.toLocaleString() %></strong></td>
+          <td><span class="badge <%= o.status %>"><%= o.status %></span></td>
+          <td><small style="color:var(--mist);"><%= new Date(o.createdAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) %></small></td>
+          <td><a href="/admin/orders/<%= o.id %>" class="btn ghost small">Manage</a></td>
+        </tr>
+        <% }) %>
+        <% if (orders.length === 0) { %>
+        <tr><td colspan="8" class="empty">No orders found matching the selected filters.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

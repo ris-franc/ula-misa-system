@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Profile & Email Settings — Ula Misa Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap" style="max-width: 860px;">
+    <div class="page-head">
+      <div>
+        <h1>Admin Profile & SMTP Email Settings</h1>
+        <p class="subtitle">Configure admin credentials, public contact info, hero/about images, and real email server settings.</p>
+      </div>
+    </div>
+
+    <% if (message) { %>
+      <div class="success-msg">
+        <%= message %>
+      </div>
+    <% } %>
+
+    <% if (error) { %>
+      <div class="error-msg">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <form action="/admin/profile" method="POST" enctype="multipart/form-data" class="card stacked" style="max-width:100%;">
+      
+      <h2>1. Admin Profile & Communication Email</h2>
+      
+      <div class="field-row">
+        <div>
+          <label for="name">Admin Display Name</label>
+          <input type="text" id="name" name="name" value="<%= admin.name %>" required>
+        </div>
+        <div>
+          <label for="email">Admin Login Email *</label>
+          <input type="email" id="email" name="email" value="<%= admin.email %>" required>
+          <small>Used to sign into the admin portal.</small>
+        </div>
+      </div>
+
+      <div>
+        <label for="communicationEmail">Public Communication Email</label>
+        <input type="email" id="communicationEmail" name="communicationEmail" value="<%= siteProfile ? (siteProfile.communicationEmail || admin.email) : admin.email %>">
+        <small>Displayed on tickets, receipts, and used as the "Reply-To" address for outgoing emails.</small>
+      </div>
+
+      <h2 style="margin-top: 24px;">2. Section Images (Hero & About)</h2>
+
+      <div class="field-row">
+        <div>
+          <label for="heroImage">Hero Background Image</label>
+          <% if (siteProfile && siteProfile.heroImageUrl) { %>
+            <img src="<%= siteProfile.heroImageUrl %>" alt="Current Hero Image" style="width:100%; height:120px; object-fit:cover; border-radius:4px; margin-bottom:8px; border:1px solid var(--border);">
+          <% } %>
+          <input type="file" id="heroImage" name="heroImage" accept="image/*">
+          <small>Replaces top landing hero section background photo.</small>
+        </div>
+
+        <div>
+          <label for="aboutImage">About Section Portrait Image</label>
+          <% if (siteProfile && siteProfile.aboutImageUrl) { %>
+            <img src="<%= siteProfile.aboutImageUrl %>" alt="Current About Image" style="width:100%; height:120px; object-fit:cover; border-radius:4px; margin-bottom:8px; border:1px solid var(--border);">
+          <% } %>
+          <input type="file" id="aboutImage" name="aboutImage" accept="image/*">
+          <small>Replaces portrait photo in the About Ula section.</small>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 24px;">3. Real SMTP Email Dispatch Configuration</h2>
+      <p style="font-size:13px; color:var(--mist); margin-bottom:14px;">
+        To send E-Tickets and Purchase Receipts directly to real customer inboxes (Gmail, Outlook, Custom Domain), enter your SMTP server details below.
+        <em>(For Gmail: set host to <code>smtp.gmail.com</code>, port <code>587</code>, and use a 16-character Gmail App Password).</em>
+      </p>
+
+      <div class="field-row">
+        <div>
+          <label for="smtpHost">SMTP Server Host</label>
+          <input type="text" id="smtpHost" name="smtpHost" value="<%= siteProfile ? (siteProfile.smtpHost || '') : '' %>" placeholder="e.g. smtp.gmail.com or smtp.office365.com">
+        </div>
+        <div>
+          <label for="smtpPort">SMTP Port</label>
+          <input type="number" id="smtpPort" name="smtpPort" value="<%= siteProfile ? (siteProfile.smtpPort || 587) : 587 %>" placeholder="587 or 465">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label for="smtpUser">SMTP Username / Email</label>
+          <input type="text" id="smtpUser" name="smtpUser" value="<%= siteProfile ? (siteProfile.smtpUser || '') : '' %>" placeholder="your-email@gmail.com">
+        </div>
+        <div>
+          <label for="smtpPass">SMTP Password / App Password</label>
+          <input type="password" id="smtpPass" name="smtpPass" value="<%= siteProfile ? (siteProfile.smtpPass || '') : '' %>" placeholder="••••••••••••••••">
+        </div>
+      </div>
+
+      <h2 style="margin-top: 24px;">4. Public Bio & Website Headings</h2>
+
+      <div class="field-row">
+        <div>
+          <label for="heroTitle">Hero Headline</label>
+          <input type="text" id="heroTitle" name="heroTitle" value="<%= siteProfile ? (siteProfile.heroTitle || '') : '' %>" placeholder="e.g. Worship Minister & Recording Artist">
+        </div>
+        <div>
+          <label for="heroSubtitle">Hero Tagline / Subtitle</label>
+          <input type="text" id="heroSubtitle" name="heroSubtitle" value="<%= siteProfile ? (siteProfile.heroSubtitle || '') : '' %>" placeholder="e.g. Leading hearts in authentic worship">
+        </div>
+      </div>
+
+      <div>
+        <label for="bioText">About / Bio Description</label>
+        <textarea id="bioText" name="bioText" rows="4"><%= siteProfile ? (siteProfile.bioText || '') : '' %></textarea>
+      </div>
+
+      <h2 style="margin-top: 24px;">5. Security / Change Password</h2>
+
+      <div class="field-row">
+        <div>
+          <label for="currentPassword">Current Password</label>
+          <input type="password" id="currentPassword" name="currentPassword" placeholder="Required only if changing password">
+        </div>
+        <div>
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" name="newPassword" placeholder="Leave blank to keep current password">
+        </div>
+      </div>
+
+      <div style="text-align: right; margin-top: 24px;">
+        <button type="submit" class="btn gold" style="padding:14px 28px; font-size:15px;">Save Profile & SMTP Settings</button>
+      </div>
+    </form>
+
+    <!-- Test Email Dispatch Box -->
+    <div class="card" style="border: 1px solid var(--border-gold);">
+      <h2>🧪 Verify Email Delivery Pipeline</h2>
+      <p style="font-size:13px; color:var(--mist); margin-bottom:16px;">
+        Send a real-time diagnostic test email to verify that your SMTP server parameters are active and delivering without issues.
+      </p>
+
+      <form action="/admin/profile/test-email" method="POST" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <input type="email" name="targetEmail" required value="<%= siteProfile ? (siteProfile.communicationEmail || admin.email) : admin.email %>" placeholder="Enter recipient email address" style="flex:1; min-width:260px;">
+        <button type="submit" class="btn ghost" style="border-color:var(--gold); color:var(--gold-soft); padding:12px 20px;">
+          Send Test Email
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Shop — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap">
+    <div class="page-head">
+      <div><h1>Shop</h1><p class="subtitle">Products available on the merch page.</p></div>
+      <a href="/admin/products/new" class="btn gold">+ New product</a>
+    </div>
+    <table>
+      <thead><tr><th></th><th>Name</th><th>Category</th><th>Options (Colors & Sizes)</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <% products.forEach(p => { %>
+        <tr>
+          <td><img class="thumb" src="<%= p.imageUrl || 'https://placehold.co/80x80?text=%20' %>" alt=""></td>
+          <td><strong><%= p.name %></strong></td>
+          <td><%= p.category || '—' %></td>
+          <td>
+            <small style="color:var(--gold-soft);">
+              <% if (p.colors) { %><strong>Colors:</strong> <%= p.colors %><br><% } %>
+              <% if (p.sizes) { %><strong>Sizes:</strong> <%= p.sizes %><% } %>
+              <% if (!p.colors && !p.sizes) { %> Standard <% } %>
+            </small>
+          </td>
+          <td>KSh <%= p.price.toLocaleString() %></td>
+          <td><%= p.stock %></td>
+          <td><span class="badge <%= p.status === 'active' ? 'published' : 'draft' %>"><%= p.status %></span></td>
+          <td><a href="/admin/products/<%= p.id %>/edit" class="btn ghost small">Edit</a></td>
+        </tr>
+        <% }) %>
+        <% if (products.length === 0) { %>
+        <tr><td colspan="8" class="empty">No products yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

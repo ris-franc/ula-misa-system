@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt — Order #<%= order.id %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4a94f;
+      --gold-light: #e9cd8f;
+      --bg: #0a0a0c;
+      --card-bg: #141418;
+      --card-inner: #1c1c24;
+      --text: #f8f6f0;
+      --muted: #a09f98;
+      --border: rgba(212,169,79,0.3);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Work Sans', sans-serif;
+      padding: 30px 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .no-print {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn-print {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0c0c0e;
+      font-weight: 700;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(212,169,79,0.25);
+      transition: transform .2s ease;
+    }
+    .btn-print:hover { transform: translateY(-1px); }
+
+    .receipt-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .brand-name {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      color: var(--text);
+    }
+    .brand-name span { color: var(--gold); }
+    .receipt-badge {
+      background: rgba(212,169,79,0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 20px;
+      text-align: right;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .info-box {
+      background: var(--card-inner);
+      padding: 18px;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+    }
+    .info-box h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .info-box p { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .info-box p strong { color: var(--text); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 14px;
+    }
+    th {
+      background: var(--card-inner);
+      color: var(--gold-light);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 16px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .total-summary {
+      background: var(--card-inner);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+    }
+    .total-title { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .total-amount { font-family: 'Fraunces', serif; font-size: 26px; color: var(--gold-light); font-weight: 600; }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 20px;
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .no-print { display: none !important; }
+      .receipt-card { border: 2px solid #000; background: #fff; color: #000; box-shadow: none; }
+      .receipt-header { border-bottom: 2px solid #000; }
+      .brand-name { color: #000; }
+      .brand-name span { color: #000; }
+      .receipt-badge { border: 1px solid #000; color: #000; background: #eee; }
+      .info-box { background: #f5f5f5; border-left: 4px solid #000; color: #000; }
+      .info-box h4 { color: #000; }
+      .info-box p { color: #333; }
+      .info-box p strong { color: #000; }
+      th { background: #eee; color: #000; border-bottom: 2px solid #000; }
+      td { border-bottom: 1px solid #ddd; color: #000; }
+      .total-summary { background: #fff; border: 2px solid #000; color: #000; }
+      .total-amount { color: #000; }
+      .footer-note { color: #444; border-top: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="no-print">
+      <div>
+        <h2 style="font-family:'Fraunces',serif; font-size:22px; color:var(--gold);">Official Purchase Receipt</h2>
+        <p style="font-size:13px; color:var(--muted);">Order #<%= order.id %> &middot; <%= order.buyerName %></p>
+      </div>
+      <button onclick="window.print()" class="btn-print">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Save as PDF / Print Receipt
+      </button>
+    </div>
+
+    <div class="receipt-card">
+      <div class="receipt-header">
+        <div>
+          <div class="brand-name">Ula <span>Misa</span></div>
+          <p style="font-size:13px; color:var(--muted); margin-top:2px;">Worship Ministry & Official Store</p>
+        </div>
+        <div class="receipt-badge">
+          Official Receipt<br>
+          <span style="font-size:10px; opacity:0.8; font-weight:500;">Order #<%= order.id %></span>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>Billed To</h4>
+          <p><strong><%= order.buyerName %></strong></p>
+          <p>Phone: <%= order.buyerPhone %></p>
+          <% if (order.buyerEmail) { %><p>Email: <%= order.buyerEmail %></p><% } %>
+        </div>
+        <div class="info-box">
+          <h4>Payment Metadata</h4>
+          <p>Date: <strong><%= new Date(order.createdAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) %></strong></p>
+          <p>M-Pesa Receipt: <strong><%= order.mpesaReceipt || 'Paid' %></strong></p>
+          <p>Status: <strong style="color:#2ecc71;">✓ Payment Confirmed</strong></p>
+        </div>
+      </div>
+
+      <% if (order.type === 'ticket') { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Item / Registration</th>
+              <th style="text-align:center;">Qty</th>
+              <th style="text-align:right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong><%= order.event ? order.event.title : 'Worship Event Ticket' %></strong><br>
+                <small style="color:var(--muted);"><%= order.ticketType ? order.ticketType.name : 'Standard Pass' %></small>
+              </td>
+              <td style="text-align:center;"><%= order.ticketQty || 1 %></td>
+              <td style="text-align:right; font-weight:600;">KSh <%= order.amount.toLocaleString() %></td>
+            </tr>
+          </tbody>
+        </table>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Product Details</th>
+              <th style="text-align:center;">Qty</th>
+              <th style="text-align:right;">Unit Price</th>
+              <th style="text-align:right;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% (order.orderItems || []).forEach(item => { %>
+              <tr>
+                <td>
+                  <strong><%= item.product ? item.product.name : 'Shop Item' %></strong>
+                  <% if (item.selectedColor || item.selectedSize) { %>
+                    <br><small style="color:var(--gold-light); font-weight:500;"><%= [item.selectedColor ? 'Color: ' + item.selectedColor : '', item.selectedSize ? 'Size: ' + item.selectedSize : ''].filter(Boolean).join(' | ') %></small>
+                  <% } %>
+                </td>
+                <td style="text-align:center;"><%= item.quantity %></td>
+                <td style="text-align:right;">KSh <%= item.price.toLocaleString() %></td>
+                <td style="text-align:right; font-weight:600;">KSh <%= (item.price * item.quantity).toLocaleString() %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+
+      <div class="total-summary">
+        <div class="total-title">Total Paid (Inclusive of Taxes)</div>
+        <div class="total-amount">KSh <%= order.amount.toLocaleString() %></div>
+      </div>
+
+      <div class="footer-note">
+        Thank you for supporting Ula Misa Worship Ministry!<br>
+        Nairobi, Kenya &middot; Official Electronic Payment Receipt
+      </div>
+    </div>
+  </div>
+
+  <% if (autoPrint) { %>
+    <script>
+      window.onload = function() { window.print(); };
+    </script>
+  <% } %>
+</body>
+</html>

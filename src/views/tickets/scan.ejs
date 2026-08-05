@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Check-in — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap">
+    <h1>Ticket check-in</h1>
+    <p class="subtitle">Type or scan a ticket code at the door to check a guest in.</p>
+
+    <div class="card" style="max-width:480px;">
+      <form class="stacked" method="POST" action="/admin/tickets/scan">
+        <div>
+          <label for="code">Ticket code</label>
+          <input type="text" id="code" name="code" placeholder="MU-XXXXXXXX" autofocus autocomplete="off" required>
+        </div>
+        <div><button type="submit" class="btn gold">Check in</button></div>
+      </form>
+    </div>
+
+    <% if (error) { %><div class="error-msg" style="max-width:480px;"><%= error %></div><% } %>
+
+    <% if (result) { %>
+    <div class="success-msg" style="max-width:480px;">
+      <strong><%= result.buyerName %></strong> checked in for
+      <%= result.ticketType.event.title %> (<%= result.ticketType.name %>).
+    </div>
+    <% } %>
+  </div>
+</body>
+</html>

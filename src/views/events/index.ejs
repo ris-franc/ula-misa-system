@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Events — Misa Ula Admin</title><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/nav') %>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Events & Ministrations</h1>
+        <p class="subtitle">Manage upcoming worship gatherings, conferences, and event tickets.</p>
+      </div>
+      <a href="/admin/events/new" class="btn gold">+ Add New Event</a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Event Title</th>
+          <th>Date & Time</th>
+          <th>Location / Venue</th>
+          <th>Ticket Performance</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% events.forEach(e => { %>
+        <tr>
+          <td>
+            <strong style="font-size:15px; color:var(--cream);"><%= e.title %></strong>
+            <% if (e.description) { %><br><small style="color:var(--mist);"><%= e.description.substring(0, 60) %>...</small><% } %>
+          </td>
+          <td><strong style="color:var(--gold-soft);"><%= new Date(e.date).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) %></strong></td>
+          <td><%= e.location %></td>
+          <td>
+            <span class="badge" style="background:var(--surface); border:1px solid var(--border); color:var(--gold-soft);">
+              <%= e.ticketTypes.length %> Tier(s) &middot; <%= e.ticketTypes.reduce((s,t)=>s+t.sold,0) %> Tickets Sold
+            </span>
+          </td>
+          <td><span class="badge <%= e.status === 'published' ? 'paid' : 'draft' %>"><%= e.status %></span></td>
+          <td>
+            <a href="/admin/events/<%= e.id %>/edit" class="btn ghost small">✏ Edit & Tickets</a>
+          </td>
+        </tr>
+        <% }) %>
+        <% if (events.length === 0) { %>
+        <tr><td colspan="6" class="empty">No events listed yet. Click "+ Add New Event" to create one.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
