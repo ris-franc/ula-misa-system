@@ -7,21 +7,35 @@ const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const uploadDir = path.join(__dirname, '..', 'public', 'uploads');
 if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
 
-const isCloudinaryConfigured = !!(
-  process.env.CLOUDINARY_URL ||
-  (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET)
-);
+let isCloudinaryConfigured = false;
 
-if (isCloudinaryConfigured) {
-  if (process.env.CLOUDINARY_URL) {
-    cloudinary.config({ cloudinary_url: process.env.CLOUDINARY_URL });
-  } else {
-    cloudinary.config({
-      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-      api_key: process.env.CLOUDINARY_API_KEY,
-      api_secret: process.env.CLOUDINARY_API_SECRET,
-    });
+if (process.env.CLOUDINARY_URL) {
+  try {
+    const parsed = new URL(process.env.CLOUDINARY_URL);
+    if (parsed.hostname && parsed.username && parsed.password) {
+      cloudinary.config({
+        cloud_name: parsed.hostname,
+        api_key: parsed.username,
+        api_secret: parsed.password,
+        secure: true,
+      });
+      isCloudinaryConfigured = true;
+    } else {
+      cloudinary.config(true);
+      isCloudinaryConfigured = true;
+    }
+  } catch (e) {
+    cloudinary.config(true);
+    isCloudinaryConfigured = true;
   }
+} else if (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET) {
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+    secure: true,
+  });
+  isCloudinaryConfigured = true;
 }
 
 const localStorage = multer.diskStorage({
